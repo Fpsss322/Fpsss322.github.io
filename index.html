@@ -91,7 +91,7 @@ body.light .s-title,body.light .s-nick{color:#111827}
   </div>
   <div class="tabs">
     <button class="tab active" onclick="openTab('p1',this)">Главная и Состав</button>
-    <button class="tab" onclick="openTab('p2',this)">Турнир и Матчи</button>    <button class="tab" onclick="toggleTheme()" id="theme-btn">☀️ Светлая</button>
+    
 
   </div>
 </nav>
@@ -228,11 +228,9 @@ function openPlayer(i) {
   }
   document.getElementById('m-radar').innerHTML = '<svg width="270" height="225">' + web + '<polygon points="' + pts + '" fill="rgba(99,102,241,0.38)" stroke="#818cf8" stroke-width="2.5"/>' + txt + '</svg>';
   document.getElementById('modal').classList.add('open');
-}function toggleTheme() {
-  document.body.classList.toggle('light');
-  var isLight = document.body.classList.contains('light');
-  document.getElementById('theme-btn').textContent = isLight ? '🌙 Тёмная' : '☀️ Светлая';
-}function closeMatch() { document.getElementById('match-modal').classList.remove('open'); }
+
+  function closeMatch() { document.getElementById('match-modal').classList.remove('open'); }
+
 function showMap(m) {
   var nuke = [
     ['ツSpraYツ', '25-10-2', '131', '28%', '1.96'],
