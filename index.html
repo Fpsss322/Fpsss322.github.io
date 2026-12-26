@@ -63,21 +63,18 @@ body.light .m-bio{background:#f3f4f6;color:#1f2937}.side-star{position:fixed;top
 body.light .side-star{background:#ffffff;border-color:#e5e7eb}
 body.light .s-title,body.light .s-nick{color:#111827}
 @media(max-width:1380px){.side-star{display:none}}
-.garland{position:fixed;top:0;bottom:0;width:28px;display:flex;flex-direction:column;justify-content:space-around;align-items:center;pointer-events:none;z-index:5}
-.garland.left{left:8px;border-left:1px dashed rgba(255,255,255,.15)}
-.garland.right{right:8px;border-right:1px dashed rgba(255,255,255,.15)}
-.bulb{width:10px;height:14px;border-radius:50% 50% 50% 50%/60% 60% 40% 40%;animation:glow 1.6s infinite alternate}
-.bulb:nth-child(4n+1){background:#ef4444;box-shadow:0 0 12px #ef4444}
-.bulb:nth-child(4n+2){background:#fbbf24;box-shadow:0 0 12px #fbbf24;animation-delay:.4s}
-.bulb:nth-child(4n+3){background:#38bdf8;box-shadow:0 0 12px #38bdf8;animation-delay:.8s}
-.bulb:nth-child(4n+4){background:#34d399;box-shadow:0 0 12px #34d399;animation-delay:1.2s}
-@keyframes glow{0%{opacity:.35;transform:scale(.9)}100%{opacity:1;transform:scale(1.15)}}
-@media(max-width:900px){.garland{display:none}}
+.xmas-top{position:fixed;top:0;left:0;right:0;height:46px;pointer-events:none;z-index:20;overflow:hidden}
+.xmas-top svg{width:100%;height:46px;display:block}
+.xmas-bulb{animation:xglow 1.5s infinite alternate}
+.xmas-bulb:nth-child(odd){animation-delay:.75s}
+@keyframes xglow{0%{opacity:.45}100%{opacity:1}}
+
 
 </style>
 </head>
-<body><div class="garland left"><div class="bulb"></div><div class="bulb"></div><div class="bulb"></div><div class="bulb"></div><div class="bulb"></div><div class="bulb"></div><div class="bulb"></div><div class="bulb"></div><div class="bulb"></div><div class="bulb"></div><div class="bulb"></div><div class="bulb"></div></div>
-<div class="garland right"><div class="bulb"></div><div class="bulb"></div><div class="bulb"></div><div class="bulb"></div><div class="bulb"></div><div class="bulb"></div><div class="bulb"></div><div class="bulb"></div><div class="bulb"></div><div class="bulb"></div><div class="bulb"></div><div class="bulb"></div></div>
+<body><div class="xmas-top"><svg viewBox="0 0 1200 46" preserveAspectRatio="none"><path d="M0,4 Q150,26 300,6 T600,6 T900,6 T1200,6" fill="none" stroke="#166534" stroke-width="11" stroke-linecap="round"/><path d="M0,4 Q150,26 300,6 T600,6 T900,6 T1200,6" fill="none" stroke="#22c55e" stroke-width="5" stroke-dasharray="3 6" stroke-linecap="round"/><g class="xmas-bulb"><circle cx="75" cy="18" r="5" fill="#ef4444"/><circle cx="225" cy="18" r="5" fill="#fbbf24"/><circle cx="375" cy="18" r="5" fill="#38bdf8"/><circle cx="525" cy="18" r="5" fill="#34d399"/><circle cx="675" cy="18" r="5" fill="#f43f5e"/><circle cx="825" cy="18" r="5" fill="#fbbf24"/><circle cx="975" cy="18" r="5" fill="#38bdf8"/><circle cx="1125" cy="18" r="5" fill="#34d399"/></g><g class="xmas-bulb"><circle cx="150" cy="22" r="5" fill="#38bdf8"/><circle cx="300" cy="13" r="5" fill="#ef4444"/><circle cx="450" cy="22" r="5" fill="#fbbf24"/><circle cx="600" cy="13" r="5" fill="#34d399"/><circle cx="750" cy="22" r="5" fill="#38bdf8"/><circle cx="900" cy="13" r="5" fill="#ef4444"/><circle cx="1050" cy="22" r="5" fill="#fbbf24"/></g></svg></div>
+
+
 <div class="side-star side-left" style="cursor:pointer" onclick="openPlayer(4)">
   <div class="s-title">ЗВЕЗДА КОМАНДЫ</div>
   <div class="s-badge">2x MVP • AWPER</div>
