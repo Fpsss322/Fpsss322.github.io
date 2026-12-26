@@ -63,10 +63,22 @@ body.light .m-bio{background:#f3f4f6;color:#1f2937}.side-star{position:fixed;top
 body.light .side-star{background:#ffffff;border-color:#e5e7eb}
 body.light .s-title,body.light .s-nick{color:#111827}
 @media(max-width:1380px){.side-star{display:none}}
+.garland{position:fixed;top:0;bottom:0;width:28px;display:flex;flex-direction:column;justify-content:space-around;align-items:center;pointer-events:none;z-index:5}
+.garland.left{left:8px;border-left:1px dashed rgba(255,255,255,.15)}
+.garland.right{right:8px;border-right:1px dashed rgba(255,255,255,.15)}
+.bulb{width:10px;height:14px;border-radius:50% 50% 50% 50%/60% 60% 40% 40%;animation:glow 1.6s infinite alternate}
+.bulb:nth-child(4n+1){background:#ef4444;box-shadow:0 0 12px #ef4444}
+.bulb:nth-child(4n+2){background:#fbbf24;box-shadow:0 0 12px #fbbf24;animation-delay:.4s}
+.bulb:nth-child(4n+3){background:#38bdf8;box-shadow:0 0 12px #38bdf8;animation-delay:.8s}
+.bulb:nth-child(4n+4){background:#34d399;box-shadow:0 0 12px #34d399;animation-delay:1.2s}
+@keyframes glow{0%{opacity:.35;transform:scale(.9)}100%{opacity:1;transform:scale(1.15)}}
+@media(max-width:900px){.garland{display:none}}
 
 </style>
 </head>
-<body><div class="side-star side-left" style="cursor:pointer" onclick="openPlayer(4)">
+<body><div class="garland left"><div class="bulb"></div><div class="bulb"></div><div class="bulb"></div><div class="bulb"></div><div class="bulb"></div><div class="bulb"></div><div class="bulb"></div><div class="bulb"></div><div class="bulb"></div><div class="bulb"></div><div class="bulb"></div><div class="bulb"></div></div>
+<div class="garland right"><div class="bulb"></div><div class="bulb"></div><div class="bulb"></div><div class="bulb"></div><div class="bulb"></div><div class="bulb"></div><div class="bulb"></div><div class="bulb"></div><div class="bulb"></div><div class="bulb"></div><div class="bulb"></div><div class="bulb"></div></div>
+<div class="side-star side-left" style="cursor:pointer" onclick="openPlayer(4)">
   <div class="s-title">ЗВЕЗДА КОМАНДЫ</div>
   <div class="s-badge">2x MVP • AWPER</div>
   <div class="s-nick">SpraY54</div>
@@ -93,6 +105,8 @@ body.light .s-title,body.light .s-nick{color:#111827}
     <button class="tab active" onclick="openTab('p1',this)">Главная и Состав</button>
     <button class="tab" onclick="openTab('p2',this)">Турнир и Матчи</button>
 <button class="tab" onclick="openTab('p3',this)">Aim Trainer</button>
+
+
 
 
   </div>
