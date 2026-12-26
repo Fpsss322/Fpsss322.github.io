@@ -72,6 +72,11 @@ body.light .s-title,body.light .s-nick{color:#111827}
 
 
 
+.hero{position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;top:-40px;left:50%;transform:translateX(-50%);width:420px;height:220px;background:radial-gradient(circle,rgba(56,189,248,.22),rgba(129,140,248,.16) 45%,transparent 70%);filter:blur(24px);pointer-events:none;animation:aurora 4s ease-in-out infinite alternate}
+@keyframes aurora{0%{opacity:.6;transform:translateX(-50%) scale(.95)}100%{opacity:1;transform:translateX(-50%) scale(1.12)}}
+.santa-logo{position:relative;display:inline-block}
+.santa-hat{position:absolute;top:-16px;right:-14px;width:36px;height:36px;transform:rotate(22deg);pointer-events:none;filter:drop-shadow(0 3px 6px rgba(0,0,0,.5))}
 </style>
 </head>
 <body><canvas id="snow-canvas"></canvas><div class="xmas-top"><svg viewBox="0 0 1200 95" preserveAspectRatio="none"><defs><filter id="gl"><feGaussianBlur stdDeviation="2.5"/></filter></defs><path d="M0,12 Q150,36 300,14 T600,14 T900,14 T1200,12" fill="none" stroke="#14532d" stroke-width="18" stroke-linecap="round"/><path d="M0,12 Q150,36 300,14 T600,14 T900,14 T1200,12" fill="none" stroke="#cbd5e1" stroke-width="14" stroke-dasharray="4 7" stroke-linecap="round"/><path d="M18,12 Q34,48 22,86" fill="none" stroke="#14532d" stroke-width="16" stroke-linecap="round"/><path d="M18,12 Q34,48 22,86" fill="none" stroke="#e2e8f0" stroke-width="11" stroke-dasharray="3 6" stroke-linecap="round"/><path d="M1182,12 Q1166,48 1178,86" fill="none" stroke="#14532d" stroke-width="16" stroke-linecap="round"/><path d="M1182,12 Q1166,48 1178,86" fill="none" stroke="#e2e8f0" stroke-width="11" stroke-dasharray="3 6" stroke-linecap="round"/><g class="warm-dot" filter="url(#gl)"><circle cx="24" cy="45" r="5" fill="#fde047"/><circle cx="23" cy="72" r="5" fill="#fbbf24"/><circle cx="110" cy="24" r="5" fill="#fde047"/><circle cx="240" cy="22" r="5" fill="#fbbf24"/><circle cx="390" cy="24" r="5" fill="#fde047"/><circle cx="540" cy="20" r="5" fill="#fbbf24"/><circle cx="690" cy="24" r="5" fill="#fde047"/><circle cx="840" cy="20" r="5" fill="#fbbf24"/><circle cx="990" cy="24" r="5" fill="#fde047"/><circle cx="1110" cy="22" r="5" fill="#fbbf24"/><circle cx="1176" cy="45" r="5" fill="#fde047"/><circle cx="1177" cy="72" r="5" fill="#fbbf24"/></g><g class="warm-dot"><circle cx="24" cy="45" r="2.5" fill="#fffbeb"/><circle cx="23" cy="72" r="2.5" fill="#fffbeb"/><circle cx="110" cy="24" r="2.5" fill="#fffbeb"/><circle cx="240" cy="22" r="2.5" fill="#fffbeb"/><circle cx="390" cy="24" r="2.5" fill="#fffbeb"/><circle cx="540" cy="20" r="2.5" fill="#fffbeb"/><circle cx="690" cy="24" r="2.5" fill="#fffbeb"/><circle cx="840" cy="20" r="2.5" fill="#fffbeb"/><circle cx="990" cy="24" r="2.5" fill="#fffbeb"/><circle cx="1110" cy="22" r="2.5" fill="#fffbeb"/><circle cx="1176" cy="45" r="2.5" fill="#fffbeb"/><circle cx="1177" cy="72" r="2.5" fill="#fffbeb"/></g></svg></div>
@@ -112,10 +117,12 @@ body.light .s-title,body.light .s-nick{color:#111827}
 </nav>
   <div id="p1" class="page active">
   <div class="hero">
-    <svg width="80" height="80" viewBox="0 0 100 100" fill="none">
+    <span class="santa-logo"><svg width="80" height="80" viewBox="0 0 100 100" fill="none">
+
       <path d="M58 10 A40 40 0 1 0 58 90 A33 33 0 1 1 58 10 Z" fill="#fff"/>
       <path d="M40 28 H82 L77 39 H48 L45 46 H74 L70 56 H41 L38 64 H75 L70 75 H25 Z" fill="#fff"/>
-    </svg><br>
+          </svg><svg class="santa-hat" viewBox="0 0 64 64"><path d="M12 44 C14 20, 38 10, 54 22 C44 26, 40 36, 42 44 Z" fill="#ef4444"/><rect x="8" y="42" width="38" height="9" rx="4.5" fill="#f8fafc"/><circle cx="55" cy="23" r="6" fill="#f8fafc"/></svg></span><br>
+
     <div class="badge">CS2 ROSTER • CLAN TAG: ECL-CS</div>
     <h1>TEAM ECLIPSE</h1>
     <p style="color:#9ca3af">Официальный портал основного состава по Counter-Strike 2</p>
