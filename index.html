@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Team Eclipse (ECL-CS) — Official CS2 Club</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:'Segoe UI',sans-serif}
+body{background:radial-gradient(circle at top,#1a1f33 0%,#0b0d14 60%,#07080c 100%);color:#f3f4f6;min-height:100vh;padding:24px 16px}
+.wrap{max-width:960px;margin:0 auto}
+nav{display:flex;justify-content:space-between;align-items:center;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:16px;padding:12px 20px;margin-bottom:24px;flex-wrap:wrap;gap:12px}
+.brand{display:flex;align-items:center;gap:12px;font-weight:900;letter-spacing:1.5px;font-size:18px}
+.logo{width:36px;height:36px;background:#fff;color:#0b0d14;border-radius:10px;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:22px;font-style:italic;box-shadow:0 0 18px rgba(255,255,255,.35)}
+.tabs{display:flex;gap:8px;flex-wrap:wrap}
+.tab{background:transparent;border:1px solid transparent;color:#9ca3af;padding:8px 16px;border-radius:10px;font-weight:700;font-size:14px;cursor:pointer;transition:.2s}
+.tab:hover{color:#fff;background:rgba(255,255,255,.06)}
+.tab.active{background:rgba(99,102,241,.2);color:#a5b4fc;border-color:rgba(99,102,241,.45)}
+.page{display:none}.page.active{display:block}
+.hero{text-align:center;padding:40px 20px;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.08);border-radius:20px;margin-bottom:28px}
+.badge{display:inline-block;background:rgba(99,102,241,.15);color:#a5b4fc;border:1px solid rgba(99,102,241,.4);padding:6px 14px;border-radius:999px;font-size:12px;font-weight:700;letter-spacing:1.5px;margin-bottom:14px}
+.hero h1{font-size:42px;font-weight:900;letter-spacing:2px;margin-bottom:10px}
+.btn{display:inline-block;background:#fff;color:#0b0d14;text-decoration:none;font-weight:800;padding:12px 24px;border-radius:10px;margin-top:18px}
+h2{font-size:20px;margin-bottom:16px;letter-spacing:1px;color:#e5e7eb}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:16px}
+.card{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:16px;padding:20px 16px;text-align:center}
+.tag{font-size:12px;color:#818cf8;font-weight:700;margin-bottom:4px}
+.nick{font-size:20px;font-weight:800;margin-bottom:8px}
+.role{display:inline-block;font-size:12px;background:rgba(255,255,255,.08);padding:4px 10px;border-radius:6px;color:#d1d5db;margin-bottom:10px}
+.stat{font-size:12px;color:#34d399;font-weight:700}
+.match{background:rgba(16,185,129,.08);border:1px solid rgba(16,185,129,.3);border-radius:16px;padding:20px 24px;display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;flex-wrap:wrap;gap:10px}
+.match.soon{background:rgba(99,102,241,.08);border-color:rgba(99,102,241,.35)}
+.win{font-size:22px;font-weight:900;color:#34d399}.live{font-size:18px;font-weight:900;color:#a5b4fc}
+footer{text-align:center;color:#6b7280;font-size:13px;margin-top:40px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav>
+  <div class="brand"><div class="logo">E</div><span>TEAM ECLIPSE</span></div>
+  <div class="tabs">
+    <button class="tab active" onclick="openTab('p1',this)">Главная и Состав</button>
+    <button class="tab" onclick="openTab('p2',this)">Матчи и Статистика</button>
+    <button class="tab" onclick="openTab('p3',this)">Пул карт</button>
+  </div>
+</nav>
+<div id="p1" class="page active">
+  <div class="hero">
+    <div class="badge">CS2 ROSTER • CLAN TAG: ECL-CS</div>
+    <h1>TEAM ECLIPSE</h1>
+    <p style="color:#9ca3af">Официальная страница основного состава по Counter-Strike 2</p>
+    <a class="btn" href="https://steamcommunity.com" target="_blank">Клан в Steam (ECL-CS)</a>
+  </div>
+  <h2>ОСНОВНОЙ СОСТАВ (1 SOSTAV)</h2>
+  <div class="grid">
+    <div class="card"><div class="tag">ECL-CS</div><div class="nick">bul1ka</div><div class="role">IGL / 2nd AWPer</div><div class="stat">1.35 Rating (Last BO3)</div></div>
+    <div class="card"><div class="tag">ECL-CS</div><div class="nick">fps</div><div class="role">Entry Fragger</div><div class="stat">1.38 Rating • 55% HS</div></div>
+    <div class="card"><div class="tag">ECL-CS</div><div class="nick">nOXi666</div><div class="role">Support</div><div class="stat">Flash & Trade Master</div></div>
+    <div class="card"><div class="tag">ECL-CS</div><div class="nick">ZAVARKKKKA</div><div class="role">Site Anchor</div><div class="stat">1.45 Rating (Last BO3)</div></div>
+    <div class="card"><div class="tag">ECL-CS</div><div class="nick">SpraY54</div><div class="role">Main AWPer</div><div class="stat">1.46 Rating (Last BO3)</div></div>
+  </div>
+</div>
+<div id="p2" class="page">
+  <h2>БЛИЖАЙШИЙ МАТЧ</h2>
+  <div class="match soon"><div><strong>Team Eclipse vs team_QweenS — Реванш (BO3)</strong><br><span style="color:#9ca3af;font-size:14px">Суббота, 26 декабря • 18:30 МСК • Dust 2, Mirage, Anubis</span></div><div class="live">СЕГОДНЯ</div></div>
+  <h2>ИСТОРИЯ МАТЧЕЙ</h2>
+  <div class="match"><div><strong>Team Eclipse vs team_QweenS (BO3)</strong><br><span style="color:#9ca3af;font-size:14px">Пятница, 25 декабря • de_nuke (13:6) • de_anubis (13:6)</span></div><div class="win">WIN 2 : 0</div></div>
+</div>
+<div id="p3" class="page">
+  <h2>АКТИВНЫЙ МАП-ПУЛ КОМАНДЫ</h2>
+  <div class="grid">
+    <div class="card"><div class="nick">de_mirage</div><div class="role">Сигнатурная</div><div class="stat">Контроль мида и сплиты</div></div>
+    <div class="card"><div class="nick">de_anubis</div><div class="role">Win 13:6</div><div class="stat">Доминация в воде</div></div>
+    <div class="card"><div class="nick">de_nuke</div><div class="role">Win 13:6</div><div class="stat">Сильная защита B/улицы</div></div>
+    <div class="card"><div class="nick">de_dust2</div><div class="role">Аим-карта</div><div class="stat">Двойной AWP и ретейки</div></div>
+  </div>
+</div>
+<footer>© 2026 Team Eclipse (ECL-CS). Все права защищены.</footer>
+</div>
+<script>
+function openTab(id,el){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  el.classList.add('active');
+}
+</script>
+</body>
+</html>
