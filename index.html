@@ -3,91 +3,57 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Team Eclipse (ECL-CS) — Official CS2 Club</title>
+<title>Team Eclipse (ECL-CS)</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0;font-family:'Segoe UI',sans-serif}
-body{background:radial-gradient(circle at top,#1a1f33 0%,#0b0d14 60%,#07080c 100%);color:#f3f4f6;min-height:100vh;padding:24px 16px}
+body{background:#0b0d14;color:#f3f4f6;min-height:100vh;padding:24px 16px}
 .wrap{max-width:960px;margin:0 auto}
-nav{display:flex;justify-content:space-between;align-items:center;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:16px;padding:12px 20px;margin-bottom:24px;flex-wrap:wrap;gap:12px}
+nav{display:flex;justify-content:space-between;align-items:center;background:#131724;border:1px solid #23293d;border-radius:16px;padding:12px 20px;margin-bottom:24px;flex-wrap:wrap;gap:12px}
 .brand{display:flex;align-items:center;gap:12px;font-weight:900;letter-spacing:1.5px;font-size:18px}
 .tabs{display:flex;gap:8px}
-.tab{background:transparent;border:1px solid transparent;color:#9ca3af;padding:8px 16px;border-radius:10px;font-weight:700;font-size:14px;cursor:pointer;transition:.2s}
-.tab:hover{color:#fff;background:rgba(255,255,255,.06)}
-.tab.active{background:rgba(99,102,241,.2);color:#a5b4fc;border-color:rgba(99,102,241,.45)}
+.tab{background:transparent;border:1px solid transparent;color:#9ca3af;padding:8px 16px;border-radius:10px;font-weight:700;font-size:14px;cursor:pointer}
+.tab.active{background:#232842;color:#a5b4fc;border-color:#4f46e5}
 .page{display:none}.page.active{display:block}
-.hero{text-align:center;padding:38px 20px;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.08);border-radius:20px;margin-bottom:24px}
-.hero-logo{margin:0 auto 14px;width:84px;height:84px;display:flex;align-items:center;justify-content:center;filter:drop-shadow(0 0 18px rgba(255,255,255,.25))}
-.badge{display:inline-block;background:rgba(99,102,241,.15);color:#a5b4fc;border:1px solid rgba(99,102,241,.4);padding:6px 14px;border-radius:999px;font-size:12px;font-weight:700;letter-spacing:1.5px;margin-bottom:12px}
-.hero h1{font-size:42px;font-weight:900;letter-spacing:2px;margin-bottom:10px}
-.btn{display:inline-block;background:#fff;color:#0b0d14;text-decoration:none;font-weight:800;padding:12px 24px;border-radius:10px;margin-top:18px;transition:.2s}
-.btn:hover{transform:translateY(-2px);box-shadow:0 8px 25px rgba(255,255,255,.2)}
-.stats-bar{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:28px}
-.stat-box{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:14px;padding:16px;text-align:center}
-.stat-num{font-size:26px;font-weight:900;color:#34d399}
-.stat-lbl{font-size:12px;color:#9ca3af;margin-top:4px;text-transform:uppercase;letter-spacing:1px}
-h2{font-size:20px;margin:24px 0 14px;letter-spacing:1px;color:#e5e7eb}
+.hero{text-align:center;padding:36px 20px;background:#131724;border:1px solid #23293d;border-radius:20px;margin-bottom:24px}
+.badge{display:inline-block;background:#1e2238;color:#a5b4fc;border:1px solid #4f46e5;padding:6px 14px;border-radius:999px;font-size:12px;font-weight:700;margin:12px 0}
+.hero h1{font-size:40px;font-weight:900;letter-spacing:2px;margin-bottom:10px}
+.btn{display:inline-block;background:#fff;color:#0b0d14;text-decoration:none;font-weight:800;padding:12px 24px;border-radius:10px;margin-top:16px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:28px}
+.sbox{background:#131724;border:1px solid #23293d;border-radius:14px;padding:16px;text-align:center}
+.snum{font-size:26px;font-weight:900;color:#34d399}
+.slbl{font-size:12px;color:#9ca3af;margin-top:4px}
+h2{font-size:20px;margin:20px 0 14px;color:#e5e7eb}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:16px}
-.card{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:16px;padding:20px 16px;text-align:center;transition:.2s;cursor:pointer}
-.card:hover{border-color:#818cf8;transform:translateY(-4px);background:rgba(99,102,241,.08)}
+.card{background:#131724;border:1px solid #23293d;border-radius:16px;padding:20px 16px;text-align:center;cursor:pointer;transition:.2s}
+.card:hover{border-color:#818cf8;transform:translateY(-3px)}
 .tag{font-size:12px;color:#818cf8;font-weight:700;margin-bottom:4px}
 .nick{font-size:20px;font-weight:800;margin-bottom:8px}
-.role{display:inline-block;font-size:12px;background:rgba(255,255,255,.08);padding:4px 10px;border-radius:6px;color:#d1d5db;margin-bottom:10px}
+.role{display:inline-block;font-size:12px;background:#1f2438;padding:4px 10px;border-radius:6px;color:#d1d5db;margin-bottom:10px}
 .stat{font-size:12px;color:#34d399;font-weight:700}
 .hint{font-size:11px;color:#6b7280;margin-top:8px}
-.tourney{background:linear-gradient(135deg,rgba(245,158,11,.14),rgba(99,102,241,.14));border:1px solid rgba(245,158,11,.45);border-radius:16px;padding:22px 24px;display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;flex-wrap:wrap;gap:12px}
-.t-tag{font-size:11px;font-weight:800;color:#fbbf24;letter-spacing:1.2px;margin-bottom:4px}
-.t-time{background:rgba(245,158,11,.2);color:#fcd34d;border:1px solid rgba(245,158,11,.4);padding:8px 14px;border-radius:10px;font-weight:900;font-size:15px}
-.match{background:rgba(16,185,129,.08);border:1px solid rgba(16,185,129,.3);border-radius:16px;padding:20px 24px;display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;flex-wrap:wrap;gap:10px}
+.tourney{background:#1e1b2e;border:1px solid #f59e0b;border-radius:16px;padding:22px 24px;display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;flex-wrap:wrap;gap:12px}
+.ttime{background:#332718;color:#fcd34d;border:1px solid #f59e0b;padding:8px 14px;border-radius:10px;font-weight:900}
+.match{background:#102421;border:1px solid #10b981;border-radius:16px;padding:20px 24px;display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;flex-wrap:wrap;gap:10px}
 .win{font-size:20px;font-weight:900;color:#34d399}
-.modal-bg{display:none;position:fixed;inset:0;background:rgba(0,0,0,.8);backdrop-filter:blur(6px);z-index:100;align-items:center;justify-content:center;padding:16px}
+.modal-bg{display:none;position:fixed;inset:0;background:rgba(0,0,0,.82);z-index:100;align-items:center;justify-content:center;padding:16px}
 .modal-bg.open{display:flex}
-.modal{background:#121625;border:1px solid rgba(129,140,248,.45);border-radius:20px;max-width:440px;width:100%;padding:26px;position:relative;box-shadow:0 25px 60px rgba(0,0,0,.75)}
-.close-btn{position:absolute;top:16px;right:18px;background:rgba(255,255,255,.08);border:none;color:#9ca3af;width:32px;height:32px;border-radius:8px;font-size:18px;cursor:pointer}
-.close-btn:hover{color:#fff;background:rgba(255,255,255,.15)}
-.m-nick{font-size:26px;font-weight:900;margin:2px 0 6px}
-.m-role{display:inline-block;background:rgba(99,102,241,.2);color:#c7d2fe;padding:4px 12px;border-radius:8px;font-size:12px;font-weight:700;margin-bottom:12px}
-.radar-wrap{display:flex;justify-content:center;margin:6px 0 12px}
-.m-row{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid rgba(255,255,255,.07);font-size:13px}
-.m-row span:first-child{color:#9ca3af}
-.m-row span:last-child{font-weight:700;color:#f3f4f6}
-.m-bio{margin-top:12px;font-size:13px;color:#d1d5db;line-height:1.45;background:rgba(255,255,255,.03);padding:10px 12px;border-radius:10px}
+.modal{background:#121625;border:1px solid #6366f1;border-radius:20px;max-width:440px;width:100%;padding:26px;position:relative}
+.close-btn{position:absolute;top:16px;right:18px;background:#1f2438;border:none;color:#9ca3af;width:32px;height:32px;border-radius:8px;font-size:18px;cursor:pointer}
+.m-nick{font-size:26px;font-weight:900;margin:4px 0 6px}
+.m-role{display:inline-block;background:#232842;color:#c7d2fe;padding:4px 12px;border-radius:8px;font-size:12px;font-weight:700;margin-bottom:10px}
+.radar-wrap{display:flex;justify-content:center;margin:6px 0 10px}
+.m-row{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid #23293d;font-size:13px}
+.m-bio{margin-top:12px;font-size:13px;color:#d1d5db;line-height:1.45;background:#181d30;padding:10px 12px;border-radius:10px}
 footer{text-align:center;color:#6b7280;font-size:13px;margin-top:40px}
 </style>
 </head>
 <body>
-
-<script>
-// === НАСТРОЙКИ САЙТА ===
-const CLUB_STATS = { wins: 2, losses: 0, winrate: "100%" };
-
-const TOURNAMENT = {
-  title: "ТУРНИРНЫЙ МАТЧ • BO3",
-  rival: "Team Eclipse vs Team touo",
-  date: "Воскресенье, 27 декабря • 17:00 МСК",
-  badge: "ВС 17:00 • BO3"
-};
-
-const MATCH_HISTORY = [
-  { rival: "team_QweenS — Реванш (BO3)", info: "Суббота, 26 декабря • Отказ соперника (Техническая победа)", score: "WIN 2 : 0 (FF)" },
-  { rival: "team_QweenS (BO3)", info: "Пятница, 25 декабря • de_nuke (13:6) • de_anubis (13:6)", score: "WIN 2 : 0" }
-];
-
-// Radar: [Rating, Firepower, Entry, Utility, Clutch] от 0 до 100
-const ROSTER = [
-  { nick: "bul1ka", role: "IGL / 2nd AWPer", stat: "1.35 Rating", hs: "48%", kd: "1.28 K/D", radar:, bio: "Капитан и координатор Team Eclipse. Отвечает за тактику, коллы и второй AWP." },
-  { nick: "fps", role: "Entry Fragger", stat: "1.38 Rating • 55% HS", hs: "55% (60% Anubis)", kd: "1.34 K/D", radar:, bio: "Основной энтри-фраггер состава. Открывает плэнты на первом контакте с высоким процентом хедшотов." },
-  { nick: "nOXi666", role: "Support", stat: "Flash & Trade Master", hs: "46%", kd: "1.08 K/D", radar:, bio: "Опорный саппорт команды. Моментальные флешки под выход энтри, гранаты и размен." },
-  { nick: "ZAVARKKKKA", role: "Site Anchor", stat: "1.45 Rating", hs: "52%", kd: "1.42 K/D", radar:, bio: "Железный опорник плэнтов. Уверенно принимает выходы соперника и закрывает клатчи." },
-  { nick: "SpraY54", role: "Main AWPer", stat: "1.46 Rating", hs: "34%", kd: "1.51 K/D", radar:, bio: "Главный снайпер Team Eclipse. Делает первые минусы с AWP и держит ключевые линии." }
-];
-</script>
-
 <div class="wrap">
 <nav>
   <div class="brand">
     <svg width="36" height="36" viewBox="0 0 100 100" fill="none">
-      <path d="M58 10 A40 40 0 1 0 58 90 A33 33 0 1 1 58 10 Z" fill="#ffffff"/>
-      <path d="M40 28 H82 L77 39 H48 L45 46 H74 L70 56 H41 L38 64 H75 L70 75 H25 Z" fill="#ffffff"/>
+      <path d="M58 10 A40 40 0 1 0 58 90 A33 33 0 1 1 58 10 Z" fill="#fff"/>
+      <path d="M40 28 H82 L77 39 H48 L45 46 H74 L70 56 H41 L38 64 H75 L70 75 H25 Z" fill="#fff"/>
     </svg>
     <span>TEAM ECLIPSE</span>
   </div>
@@ -96,59 +62,3 @@ const ROSTER = [
     <button class="tab" onclick="openTab('p2',this)">Турнир и Матчи</button>
   </div>
 </nav>
-
-<div id="p1" class="page active">
-  <div class="hero">
-    <div class="hero-logo">
-      <svg width="80" height="80" viewBox="0 0 100 100" fill="none">
-        <path d="M58 10 A40 40 0 1 0 58 90 A33 33 0 1 1 58 10 Z" fill="#ffffff"/>
-        <path d="M40 28 H82 L77 39 H48 L45 46 H74 L70 56 H41 L38 64 H75 L70 75 H25 Z" fill="#ffffff"/>
-      </svg>
-    </div>
-    <div class="badge">CS2 ROSTER • CLAN TAG: ECL-CS</div>
-    <h1>TEAM ECLIPSE</h1>
-    <p style="color:#9ca3af">Официальный портал основного состава по Counter-Strike 2</p>
-    <a class="btn" href="https://steamcommunity.com" target="_blank">Клан в Steam (ECL-CS)</a>
-  </div>
-  <div class="stats-bar" id="stats-box"></div>
-  <h2>ОСНОВНОЙ СОСТАВ (НАЖМИ НА ИГРОКА)</h2>
-  <div class="grid" id="roster-box"></div>
-</div>
-
-<div id="p2" class="page">
-  <h2>ТУРНИРНЫЙ МАТЧ</h2>
-  <div id="tourney-box"></div>
-  <h2>ИСТОРИЯ МАТЧЕЙ</h2>
-  <div id="history-box"></div>
-</div>
-
-<footer>© 2026 Team Eclipse (ECL-CS). Все права защищены.</footer>
-</div>
-
-<div class="modal-bg" id="modal" onclick="if(event.target===this)closeModal()">
-  <div class="modal">
-    <button class="close-btn" onclick="closeModal()">✕</button>
-    <div class="tag">ECL-CS • 1 SOSTAV</div>
-    <div class="m-nick" id="m-nick"></div>
-    <div class="m-role" id="m-role"></div>
-    <div class="radar-wrap" id="m-radar"></div>
-    <div class="m-row"><span>Рейтинг (BO3):</span><span id="m-stat"></span></div>
-    <div class="m-row"><span>K/D Ratio:</span><span id="m-kd"></span></div>
-    <div class="m-row"><span>Хедшоты (HS%):</span><span id="m-hs"></span></div>
-    <div class="m-bio" id="m-bio"></div>
-  </div>
-</div>
-
-<script>
-document.getElementById('stats-box').innerHTML = `
-  <div class="stat-box"><div class="stat-num">${CLUB_STATS.wins}</div><div class="stat-lbl">Побед (BO3)</div></div>
-  <div class="stat-box"><div class="stat-num" style="color:#f3f4f6">${CLUB_STATS.losses}</div><div class="stat-lbl">Поражений</div></div>
-  <div class="stat-box"><div class="stat-num">${CLUB_STATS.winrate}</div><div class="stat-lbl">Винрейт клуба</div></div>
-`;
-
-document.getElementById('roster-box').innerHTML = ROSTER.map((p, i) => `
-  <div class="card" onclick="openPlayer(${i})">
-    <div class="tag">ECL-CS</div>
-    <div class="nick">${p.nick}</div>
-    <div class="role">${p.role}</div>
-    <div class="stat">${p.stat}</div>
