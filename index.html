@@ -62,3 +62,103 @@ footer{text-align:center;color:#6b7280;font-size:13px;margin-top:40px}
     <button class="tab" onclick="openTab('p2',this)">Турнир и Матчи</button>
   </div>
 </nav>
+  <div id="p1" class="page active">
+  <div class="hero">
+    <svg width="80" height="80" viewBox="0 0 100 100" fill="none">
+      <path d="M58 10 A40 40 0 1 0 58 90 A33 33 0 1 1 58 10 Z" fill="#fff"/>
+      <path d="M40 28 H82 L77 39 H48 L45 46 H74 L70 56 H41 L38 64 H75 L70 75 H25 Z" fill="#fff"/>
+    </svg><br>
+    <div class="badge">CS2 ROSTER • CLAN TAG: ECL-CS</div>
+    <h1>TEAM ECLIPSE</h1>
+    <p style="color:#9ca3af">Официальный портал основного состава по Counter-Strike 2</p>
+    <a class="btn" href="https://steamcommunity.com" target="_blank">Клан в Steam (ECL-CS)</a>
+  </div>
+  <div class="stats">
+    <div class="sbox"><div class="snum">2</div><div class="slbl">Побед (BO3)</div></div>
+    <div class="sbox"><div class="snum" style="color:#fff">0</div><div class="slbl">Поражений</div></div>
+    <div class="sbox"><div class="snum">100%</div><div class="slbl">Винрейт</div></div>
+  </div>
+  <h2>ОСНОВНОЙ СОСТАВ (НАЖМИ НА ИГРОКА)</h2>
+  <div class="grid">
+    <div class="card" onclick="openPlayer(0)"><div class="tag">ECL-CS</div><div class="nick">bul1ka</div><div class="role">IGL / 2nd AWPer</div><div class="stat">1.35 Rating</div><div class="hint">Открыть диаграмму →</div></div>
+    <div class="card" onclick="openPlayer(1)"><div class="tag">ECL-CS</div><div class="nick">fps</div><div class="role">Entry Fragger</div><div class="stat">1.38 Rating • 55% HS</div><div class="hint">Открыть диаграмму →</div></div>
+    <div class="card" onclick="openPlayer(2)"><div class="tag">ECL-CS</div><div class="nick">nOXi666</div><div class="role">Support</div><div class="stat">Flash &amp; Trade</div><div class="hint">Открыть диаграмму →</div></div>
+    <div class="card" onclick="openPlayer(3)"><div class="tag">ECL-CS</div><div class="nick">ZAVARKKKKA</div><div class="role">Site Anchor</div><div class="stat">1.45 Rating</div><div class="hint">Открыть диаграмму →</div></div>
+    <div class="card" onclick="openPlayer(4)"><div class="tag">ECL-CS</div><div class="nick">SpraY54</div><div class="role">Main AWPer</div><div class="stat">1.46 Rating</div><div class="hint">Открыть диаграмму →</div></div>
+  </div>
+</div>
+
+<div id="p2" class="page">
+  <h2>ТУРНИРНЫЙ МАТЧ</h2>
+  <div class="tourney">
+    <div><div style="color:#fbbf24;font-size:11px;font-weight:800">ТУРНИРНЫЙ МАТЧ • BO3</div><strong style="font-size:19px">Team Eclipse vs Team touo</strong><br><span style="color:#d1d5db;font-size:14px">Воскресенье, 27 декабря • 17:00 МСК</span></div>
+    <div class="ttime">ВС 17:00 • BO3</div>
+  </div>
+  <h2>ИСТОРИЯ МАТЧЕЙ</h2>
+  <div class="match"><div><strong>Team Eclipse vs team_QweenS — Реванш (BO3)</strong><br><span style="color:#9ca3af;font-size:14px">Суббота, 26 декабря • Отказ соперника (Тех. победа)</span></div><div class="win">WIN 2 : 0 (FF)</div></div>
+  <div class="match"><div><strong>Team Eclipse vs team_QweenS (BO3)</strong><br><span style="color:#9ca3af;font-size:14px">Пятница, 25 декабря • de_nuke (13:6) • de_anubis (13:6)</span></div><div class="win">WIN 2 : 0</div></div>
+</div>
+
+<footer>© 2026 Team Eclipse (ECL-CS). Все права защищены.</footer>
+</div>
+
+<div class="modal-bg" id="modal" onclick="if(event.target===this)closeModal()">
+  <div class="modal">
+    <button class="close-btn" onclick="closeModal()">✕</button>
+    <div class="tag">ECL-CS • 1 SOSTAV</div>
+    <div class="m-nick" id="m-nick"></div>
+    <div class="m-role" id="m-role"></div>
+    <div class="radar-wrap" id="m-radar"></div>
+    <div class="m-row"><span style="color:#9ca3af">Рейтинг (BO3):</span><span id="m-stat" style="font-weight:700"></span></div>
+    <div class="m-row"><span style="color:#9ca3af">K/D Ratio:</span><span id="m-kd" style="font-weight:700"></span></div>
+    <div class="m-row"><span style="color:#9ca3af">Хедшоты (HS%):</span><span id="m-hs" style="font-weight:700"></span></div>
+    <div class="m-bio" id="m-bio"></div>
+  </div>
+</div>
+
+<script>
+function openTab(id, el) {
+  var pages = document.getElementsByClassName('page');
+  for (var i = 0; i < pages.length; i++) pages[i].classList.remove('active');
+  var tabs = document.getElementsByClassName('tab');
+  for (var j = 0; j < tabs.length; j++) tabs[j].classList.remove('active');
+  document.getElementById(id).classList.add('active');
+  el.classList.add('active');
+}
+function closeModal() { document.getElementById('modal').classList.remove('open'); }
+function openPlayer(i) {
+  var names = "bul1ka|fps|nOXi666|ZAVARKKKKA|SpraY54".split("|");
+  var roles = "IGL / 2nd AWPer|Entry Fragger|Support|Site Anchor|Main AWPer".split("|");
+  var stats = "1.35 Rating|1.38 Rating • 55% HS|Flash & Trade Master|1.45 Rating|1.46 Rating".split("|");
+  var kds = "1.28 K/D|1.34 K/D|1.08 K/D|1.42 K/D|1.51 K/D".split("|");
+  var hss = "48%|55% (60% Anubis)|46%|52%|34%".split("|");
+  var bios = "Капитан и координатор Team Eclipse. Отвечает за тактику, коллы и второй AWP.|Основной энтри-фраггер состава. Открывает плэнты на первом контакте с высоким HS%.|Опорный саппорт команды. Моментальные флешки под выход энтри, гранаты и размен.|Железный опорник плэнтов. Уверенно принимает выходы соперника и закрывает клатчи.|Главный снайпер Team Eclipse. Делает первые минусы с AWP и держит ключевые линии.".split("|");
+  var valsAll = "88,82,78,86,84|90,94,95,78,82|80,76,75,96,85|94,91,80,84,93|95,96,88,76,90".split("|");
+  document.getElementById('m-nick').textContent = names[i];
+  document.getElementById('m-role').textContent = roles[i];
+  document.getElementById('m-stat').textContent = stats[i];
+  document.getElementById('m-kd').textContent = kds[i];
+  document.getElementById('m-hs').textContent = hss[i];
+  document.getElementById('m-bio').textContent = bios[i];
+  var v = valsAll[i].split(","), lbl = "Rating|Firepower|Entry|Utility|Clutch".split("|");
+  var cx = 135, cy = 115, r = 70, pts = "", txt = "", web = "";
+  for (var k = 1; k <= 3; k++) {
+    var ring = "";
+    for (var a = 0; a < 5; a++) {
+      var ang = -1.5708 + a * 1.2566;
+      ring += (cx + r * (k / 3) * Math.cos(ang)).toFixed(1) + "," + (cy + r * (k / 3) * Math.sin(ang)).toFixed(1) + " ";
+    }
+    web += '<polygon points="' + ring + '" fill="none" stroke="rgba(255,255,255,0.14)"/>';
+  }
+  for (var b = 0; b < 5; b++) {
+    var ang2 = -1.5708 + b * 1.2566, rad = r * (Number(v[b]) / 100);
+    pts += (cx + rad * Math.cos(ang2)).toFixed(1) + "," + (cy + rad * Math.sin(ang2)).toFixed(1) + " ";
+    var lx = cx + (r + 26) * Math.cos(ang2), ly = cy + (r + 18) * Math.sin(ang2);
+    txt += '<text x="' + lx.toFixed(1) + '" y="' + ly.toFixed(1) + '" fill="#a5b4fc" font-size="11" font-weight="700" text-anchor="middle">' + lbl[b] + ' ' + v[b] + '</text>';
+  }
+  document.getElementById('m-radar').innerHTML = '<svg width="270" height="225">' + web + '<polygon points="' + pts + '" fill="rgba(99,102,241,0.38)" stroke="#818cf8" stroke-width="2.5"/>' + txt + '</svg>';
+  document.getElementById('modal').classList.add('open');
+}
+</script>
+</body>
+</html>
