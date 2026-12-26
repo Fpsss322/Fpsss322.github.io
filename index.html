@@ -81,6 +81,7 @@ body.light .s-title,body.light .s-nick{color:#111827}
 .modal-xmas{position:absolute;top:-14px;left:-8px;right:-8px;height:55px;pointer-events:none;z-index:10}
 .modal-xmas svg{width:100%;height:55px;display:block}
 
+.modal-xmas.bot{top:auto;bottom:-14px;transform:scaleY(-1)}
 
 </style>
 </head>
@@ -204,8 +205,10 @@ body.light .s-title,body.light .s-nick{color:#111827}
 
 <footer>© 2026 Team Eclipse (ECL-CS). Все права защищены.</footer>
 </div>
+<div class="modal-bg" id="modal" onclick="if(event.target===this)closeModal()">
 
 <div class="modal"><div class="modal-xmas"><svg viewBox="0 0 420 55" preserveAspectRatio="none"><path d="M2,14 Q65,24 135,10" fill="none" stroke="#14532d" stroke-width="10" stroke-linecap="round"/><path d="M2,14 Q65,24 135,10" fill="none" stroke="#e2e8f0" stroke-width="7" stroke-dasharray="3 5" stroke-linecap="round"/><path d="M6,14 Q14,32 8,50" fill="none" stroke="#14532d" stroke-width="9" stroke-linecap="round"/><path d="M6,14 Q14,32 8,50" fill="none" stroke="#e2e8f0" stroke-width="6" stroke-dasharray="2 5" stroke-linecap="round"/><path d="M418,14 Q355,24 285,10" fill="none" stroke="#14532d" stroke-width="10" stroke-linecap="round"/><path d="M418,14 Q355,24 285,10" fill="none" stroke="#e2e8f0" stroke-width="7" stroke-dasharray="3 5" stroke-linecap="round"/><path d="M414,14 Q406,32 412,50" fill="none" stroke="#14532d" stroke-width="9" stroke-linecap="round"/><path d="M414,14 Q406,32 412,50" fill="none" stroke="#e2e8f0" stroke-width="6" stroke-dasharray="2 5" stroke-linecap="round"/><g class="warm-dot"><circle cx="9" cy="36" r="3.5" fill="#fde047"/><circle cx="48" cy="18" r="3.5" fill="#fbbf24"/><circle cx="105" cy="14" r="3.5" fill="#fde047"/><circle cx="315" cy="14" r="3.5" fill="#fde047"/><circle cx="372" cy="18" r="3.5" fill="#fbbf24"/><circle cx="411" cy="36" r="3.5" fill="#fde047"/></g></svg></div>
+<div class="modal-xmas bot"><svg viewBox="0 0 420 55" preserveAspectRatio="none"><path d="M2,14 Q65,24 135,10" fill="none" stroke="#14532d" stroke-width="10" stroke-linecap="round"/><path d="M2,14 Q65,24 135,10" fill="none" stroke="#e2e8f0" stroke-width="7" stroke-dasharray="3 5" stroke-linecap="round"/><path d="M6,14 Q14,32 8,50" fill="none" stroke="#14532d" stroke-width="9" stroke-linecap="round"/><path d="M6,14 Q14,32 8,50" fill="none" stroke="#e2e8f0" stroke-width="6" stroke-dasharray="2 5" stroke-linecap="round"/><path d="M418,14 Q355,24 285,10" fill="none" stroke="#14532d" stroke-width="10" stroke-linecap="round"/><path d="M418,14 Q355,24 285,10" fill="none" stroke="#e2e8f0" stroke-width="7" stroke-dasharray="3 5" stroke-linecap="round"/><path d="M414,14 Q406,32 412,50" fill="none" stroke="#14532d" stroke-width="9" stroke-linecap="round"/><path d="M414,14 Q406,32 412,50" fill="none" stroke="#e2e8f0" stroke-width="6" stroke-dasharray="2 5" stroke-linecap="round"/><g class="warm-dot"><circle cx="9" cy="36" r="3.5" fill="#fde047"/><circle cx="48" cy="18" r="3.5" fill="#fbbf24"/><circle cx="105" cy="14" r="3.5" fill="#fde047"/><circle cx="315" cy="14" r="3.5" fill="#fde047"/><circle cx="372" cy="18" r="3.5" fill="#fbbf24"/><circle cx="411" cy="36" r="3.5" fill="#fde047"/></g></svg></div>
 
   
     <button class="close-btn" onclick="closeModal()">✕</button>
