@@ -45,6 +45,16 @@ h2{font-size:20px;margin:20px 0 14px;color:#e5e7eb}
 .m-row{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid #23293d;font-size:13px}
 .m-bio{margin-top:12px;font-size:13px;color:#d1d5db;line-height:1.45;background:#181d30;padding:10px 12px;border-radius:10px}
 footer{text-align:center;color:#6b7280;font-size:13px;margin-top:40px}
+>body.light{background:#f3f4f6;color:#111827}
+body.light nav,body.light .hero,body.light .sbox,body.light .card,body.light .modal{background:#ffffff;border-color:#e5e7eb;color:#111827}
+body.light .brand svg path{fill:#111827}
+body.light .hero svg path{fill:#111827}
+body.light .btn{background:#111827;color:#ffffff}
+body.light h2{color:#111827}
+body.light .role{background:#e5e7eb;color:#374151}
+body.light .tourney{background:#fef3c7;border-color:#f59e0b;color:#111827}
+body.light .match{background:#ecfdf5;border-color:#10b981;color:#111827}
+body.light .m-bio{background:#f3f4f6;color:#1f2937}
 </style>
 </head>
 <body>
@@ -59,7 +69,8 @@ footer{text-align:center;color:#6b7280;font-size:13px;margin-top:40px}
   </div>
   <div class="tabs">
     <button class="tab active" onclick="openTab('p1',this)">Главная и Состав</button>
-    <button class="tab" onclick="openTab('p2',this)">Турнир и Матчи</button>
+    <button class="tab" onclick="openTab('p2',this)">Турнир и Матчи</button>    <button class="tab" onclick="toggleTheme()" id="theme-btn">☀️ Светлая</button>
+
   </div>
 </nav>
   <div id="p1" class="page active">
@@ -172,7 +183,12 @@ function openPlayer(i) {
   }
   document.getElementById('m-radar').innerHTML = '<svg width="270" height="225">' + web + '<polygon points="' + pts + '" fill="rgba(99,102,241,0.38)" stroke="#818cf8" stroke-width="2.5"/>' + txt + '</svg>';
   document.getElementById('modal').classList.add('open');
+}function toggleTheme() {
+  document.body.classList.toggle('light');
+  var isLight = document.body.classList.contains('light');
+  document.getElementById('theme-btn').textContent = isLight ? '🌙 Тёмная' : '☀️ Светлая';
 }
+
 </script>
 </body>
 </html>
