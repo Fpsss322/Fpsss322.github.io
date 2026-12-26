@@ -92,6 +92,7 @@ body.light .s-title,body.light .s-nick{color:#111827}
   <div class="tabs">
     <button class="tab active" onclick="openTab('p1',this)">Главная и Состав</button>
     <button class="tab" onclick="openTab('p2',this)">Турнир и Матчи</button>
+<button class="tab" onclick="openTab('p3',this)">Aim Trainer</button>
 
 
   </div>
@@ -157,6 +158,23 @@ body.light .s-title,body.light .s-nick{color:#111827}
     <div class="match" style="cursor:pointer" onclick="openMatch(1)"><div><strong>Team Eclipse vs team_QweenS — Реванш (BO3)</strong><br><span style="color:#9ca3af;font-size:14px">Суббота, 26 декабря • Отказ соперника • Нажми для протокола →</span></div><div class="win">WIN 2 : 0 (FF)</div></div>
   <div class="match" style="cursor:pointer" onclick="openMatch(0)"><div><strong>Team Eclipse vs team_QweenS (BO3)</strong><br><span style="color:#9ca3af;font-size:14px">Пятница, 25 декабря • de_nuke (13:6) • de_anubis (13:6) • Нажми для таба →</span></div><div class="win">WIN 2 : 0</div></div>
 
+</div>
+<div id="p3" class="page">
+  <h2 style="font-size:18px;letter-spacing:1px;margin-bottom:14px">ECL AIM TRAINER • РАЗМИНКА ПЕРЕД МАТЧЕМ</h2>
+  <div style="background:#111524;border:1px solid #2a324d;border-radius:16px;padding:18px">
+    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:14px">
+      <div style="display:flex;gap:18px;font-size:14px;font-weight:700">
+        <span>Время: <b id="aim-time" style="color:#38bdf8">30</b>с</span>
+        <span>Фраги: <b id="aim-hits" style="color:#34d399">0</b></span>
+        <span>Точность: <b id="aim-acc" style="color:#fbbf24">100%</b></span>
+      </div>
+      <button class="btn" style="margin-top:0;padding:8px 18px;font-size:13px;cursor:pointer" onclick="startAim()">Старт (30 сек)</button>
+    </div>
+    <div id="aim-arena" onclick="missAim()" style="position:relative;height:360px;background:#0b0d14;border:1px solid #1f263d;border-radius:12px;overflow:hidden;cursor:crosshair;user-select:none">
+      <div id="aim-msg" style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#9ca3af;font-size:15px;text-align:center;padding:20px">Нажми «Старт», чтобы начать разминку Team Eclipse</div>
+      <div id="aim-target" onmousedown="hitAim(event)" style="display:none;position:absolute;width:36px;height:36px;border-radius:50%;background:radial-gradient(circle,#fff 25%,#ef4444 28%,#991b1b 100%);box-shadow:0 0 14px rgba(239,68,68,.7);cursor:crosshair"></div>
+    </div>
+  </div>
 </div>
 
 <footer>© 2026 Team Eclipse (ECL-CS). Все права защищены.</footer>
@@ -295,7 +313,48 @@ setInterval(function() {
   var m = Math.floor((diff % 3600000) / 60000);
   var s = Math.floor((diff % 60000) / 1000);
   el.textContent = 'ДО СТАРТА: ' + h + 'ч ' + m + 'м ' + s + 'с';
-}, 1000);
+}, 1000);var aimT, aimLeft = 30, aimHits = 0, aimShots = 0, aimOn = false;
+function moveTarget() {
+  var a = document.getElementById('aim-arena'), t = document.getElementById('aim-target');
+  t.style.left = Math.floor(Math.random() * (a.clientWidth - 44)) + 'px';
+  t.style.top = Math.floor(Math.random() * (a.clientHeight - 44)) + 'px';
+}
+function startAim() {
+  clearInterval(aimT);
+  aimLeft = 30; aimHits = 0; aimShots = 0; aimOn = true;
+  document.getElementById('aim-time').textContent = 30;
+  document.getElementById('aim-hits').textContent = 0;
+  document.getElementById('aim-acc').textContent = '100%';
+  document.getElementById('aim-msg').style.display = 'none';
+  document.getElementById('aim-target').style.display = 'block';
+  moveTarget();
+  aimT = setInterval(function() {
+    aimLeft--;
+    document.getElementById('aim-time').textContent = aimLeft;
+    if (aimLeft <= 0) {
+      clearInterval(aimT); aimOn = false;
+      document.getElementById('aim-target').style.display = 'none';
+      var rank = aimHits >= 42 ? 'Уровень fps / SpraY54 — готов разносить Team touo!' : aimHits >= 28 ? 'Крепкий основной состав ECL-CS!' : 'Разминка не помешает — попробуй ещё раз!';
+      var m = document.getElementById('aim-msg');
+      m.innerHTML = '<div><b style="color:#fff;font-size:18px">Раунд окончен: ' + aimHits + ' фрагов (' + document.getElementById('aim-acc').textContent + ')</b><br><span style="color:#38bdf8">' + rank + '</span></div>';
+      m.style.display = 'flex';
+    }
+  }, 1000);
+}
+function hitAim(e) {
+  e.stopPropagation();
+  if (!aimOn) return;
+  aimHits++; aimShots++;
+  document.getElementById('aim-hits').textContent = aimHits;
+  document.getElementById('aim-acc').textContent = Math.round((aimHits / aimShots) * 100) + '%';
+  moveTarget();
+}
+function missAim() {
+  if (!aimOn) return;
+  aimShots++;
+  document.getElementById('aim-acc').textContent = Math.round((aimHits / aimShots) * 100) + '%';
+}
+
 </script>
 </body>
 </html>
