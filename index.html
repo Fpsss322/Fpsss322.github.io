@@ -76,10 +76,11 @@ body.light .s-title,body.light .s-nick{color:#111827}
 .hero::before{content:"";position:absolute;top:-40px;left:50%;transform:translateX(-50%);width:420px;height:220px;background:radial-gradient(circle,rgba(56,189,248,.22),rgba(129,140,248,.16) 45%,transparent 70%);filter:blur(24px);pointer-events:none;animation:aurora 4s ease-in-out infinite alternate}
 @keyframes aurora{0%{opacity:.6;transform:translateX(-50%) scale(.95)}100%{opacity:1;transform:translateX(-50%) scale(1.12)}}
 .santa-logo{position:relative;display:inline-block}
-.santa-hat{position:absolute;top:-16px;right:-14px;width:36px;height:36px;transform:rotate(22deg);pointer-events:none;filter:drop-shadow(0 3px 6px rgba(0,0,0,.5))}.modal-bg .modal{position:relative;overflow:visible!important;border:2px solid #22c55e!important;box-shadow:0 0 28px rgba(34,197,94,.22),inset 0 0 18px rgba(251,191,36,.08)!important}
+.santa-hat{position:absolute;top:-16px;right:-14px;width:36px;height:36px;transform:rotate(22deg);pointer-events:none;filter:drop-shadow(0 3px 6px rgba(0,0,0,.5))}.modal-bg .modal{position:relative;overflow:visible!important;border:1px solid rgba(251,191,36,.4)!important;box-shadow:0 20px 50px rgba(0,0,0,.7),0 0 25px rgba(251,191,36,.12)!important}
 
-.modal-xmas{position:absolute;top:-14px;left:-8px;right:-8px;height:36px;pointer-events:none;z-index:10}
-.modal-xmas svg{width:100%;height:36px;display:block}
+.modal-xmas{position:absolute;top:-14px;left:-8px;right:-8px;height:55px;pointer-events:none;z-index:10}
+.modal-xmas svg{width:100%;height:55px;display:block}
+
 
 </style>
 </head>
@@ -204,9 +205,9 @@ body.light .s-title,body.light .s-nick{color:#111827}
 <footer>© 2026 Team Eclipse (ECL-CS). Все права защищены.</footer>
 </div>
 
-<div class="modal-bg" id="modal" onclick="if(event.target===this)closeModal()">
-  <div class="modal"><div class="modal-xmas"><svg viewBox="0 0 420 36" preserveAspectRatio="none"><path d="M4,12 Q105,24 210,12 T416,12" fill="none" stroke="#14532d" stroke-width="11" stroke-linecap="round"/><path d="M4,12 Q105,24 210,12 T416,12" fill="none" stroke="#e2e8f0" stroke-width="8" stroke-dasharray="3 6" stroke-linecap="round"/><g class="warm-dot"><circle cx="45" cy="17" r="4" fill="#fde047"/><circle cx="125" cy="17" r="4" fill="#fbbf24"/><circle cx="210" cy="12" r="4" fill="#fde047"/><circle cx="295" cy="17" r="4" fill="#fbbf24"/><circle cx="375" cy="17" r="4" fill="#fde047"/></g></svg></div>
+<div class="modal"><div class="modal-xmas"><svg viewBox="0 0 420 55" preserveAspectRatio="none"><path d="M2,14 Q65,24 135,10" fill="none" stroke="#14532d" stroke-width="10" stroke-linecap="round"/><path d="M2,14 Q65,24 135,10" fill="none" stroke="#e2e8f0" stroke-width="7" stroke-dasharray="3 5" stroke-linecap="round"/><path d="M6,14 Q14,32 8,50" fill="none" stroke="#14532d" stroke-width="9" stroke-linecap="round"/><path d="M6,14 Q14,32 8,50" fill="none" stroke="#e2e8f0" stroke-width="6" stroke-dasharray="2 5" stroke-linecap="round"/><path d="M418,14 Q355,24 285,10" fill="none" stroke="#14532d" stroke-width="10" stroke-linecap="round"/><path d="M418,14 Q355,24 285,10" fill="none" stroke="#e2e8f0" stroke-width="7" stroke-dasharray="3 5" stroke-linecap="round"/><path d="M414,14 Q406,32 412,50" fill="none" stroke="#14532d" stroke-width="9" stroke-linecap="round"/><path d="M414,14 Q406,32 412,50" fill="none" stroke="#e2e8f0" stroke-width="6" stroke-dasharray="2 5" stroke-linecap="round"/><g class="warm-dot"><circle cx="9" cy="36" r="3.5" fill="#fde047"/><circle cx="48" cy="18" r="3.5" fill="#fbbf24"/><circle cx="105" cy="14" r="3.5" fill="#fde047"/><circle cx="315" cy="14" r="3.5" fill="#fde047"/><circle cx="372" cy="18" r="3.5" fill="#fbbf24"/><circle cx="411" cy="36" r="3.5" fill="#fde047"/></g></svg></div>
 
+  
     <button class="close-btn" onclick="closeModal()">✕</button>
     <div class="tag">ECL-CS • 1 SOSTAV</div>
     <div class="m-nick" id="m-nick"></div>
