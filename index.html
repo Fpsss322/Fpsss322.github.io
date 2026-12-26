@@ -54,10 +54,32 @@ body.light h2{color:#111827}
 body.light .role{background:#e5e7eb;color:#374151}
 body.light .tourney{background:#fef3c7;border-color:#f59e0b;color:#111827}
 body.light .match{background:#ecfdf5;border-color:#10b981;color:#111827}
-body.light .m-bio{background:#f3f4f6;color:#1f2937}
+body.light .m-bio{background:#f3f4f6;color:#1f2937}.side-star{position:fixed;top:50%;transform:translateY(-50%);width:190px;background:rgba(19,23,36,.9);border:1px solid rgba(129,140,248,.4);border-radius:18px;padding:18px 14px;text-align:center;z-index:20;box-shadow:0 15px 35px rgba(0,0,0,.45)}
+.side-left{left:22px}.side-right{right:22px}
+.s-title{font-size:11px;font-weight:900;letter-spacing:1.4px;color:#ffffff;text-transform:uppercase;margin-bottom:10px}
+.s-nick{font-size:22px;font-weight:900;color:#ffffff;margin-bottom:4px}
+.s-badge{display:inline-block;background:rgba(245,158,11,.18);color:#fbbf24;border:1px solid rgba(245,158,11,.4);font-size:11px;font-weight:800;padding:3px 9px;border-radius:999px;margin-bottom:8px}
+.s-num{font-size:13px;font-weight:800;color:#34d399}
+body.light .side-star{background:#ffffff;border-color:#e5e7eb}
+body.light .s-title,body.light .s-nick{color:#111827}
+@media(max-width:1380px){.side-star{display:none}}
+
 </style>
 </head>
-<body>
+<body><div class="side-star side-left" style="cursor:pointer" onclick="openPlayer(4)">
+  <div class="s-title">ЗВЕЗДА КОМАНДЫ</div>
+  <div class="s-badge">2x MVP • AWPER</div>
+  <div class="s-nick">SpraY54</div>
+  <div class="s-num">1.77 Rating • 1.87 K/D</div>
+</div>
+
+<div class="side-star side-right" style="cursor:pointer" onclick="openPlayer(1)">
+  <div class="s-title">ЗВЕЗДА КОМАНДЫ</div>
+  <div class="s-badge">ENTRY • 55% HS</div>
+  <div class="s-nick">fps</div>
+  <div class="s-num">1.39 Rating • 91 ADR</div>
+</div>
+
 <div class="wrap">
 <nav>
   <div class="brand">
