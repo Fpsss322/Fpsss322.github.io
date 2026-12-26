@@ -63,16 +63,18 @@ body.light .m-bio{background:#f3f4f6;color:#1f2937}.side-star{position:fixed;top
 body.light .side-star{background:#ffffff;border-color:#e5e7eb}
 body.light .s-title,body.light .s-nick{color:#111827}
 @media(max-width:1380px){.side-star{display:none}}
-.xmas-top{position:fixed;top:0;left:0;right:0;height:46px;pointer-events:none;z-index:20;overflow:hidden}
-.xmas-top svg{width:100%;height:46px;display:block}
-.xmas-bulb{animation:xglow 1.5s infinite alternate}
-.xmas-bulb:nth-child(odd){animation-delay:.75s}
-@keyframes xglow{0%{opacity:.45}100%{opacity:1}}
+.xmas-top{position:fixed;top:0;left:0;right:0;height:95px;pointer-events:none;z-index:20;overflow:hidden}
+.xmas-top svg{width:100%;height:95px;display:block}
+.warm-dot{animation:wglow 1.8s infinite alternate}
+.warm-dot:nth-child(odd){animation-delay:.9s}
+@keyframes wglow{0%{opacity:.4}100%{opacity:1}}
+#snow-canvas{position:fixed;inset:0;pointer-events:none;z-index:15}
+
 
 
 </style>
 </head>
-<body><div class="xmas-top"><svg viewBox="0 0 1200 46" preserveAspectRatio="none"><path d="M0,4 Q150,26 300,6 T600,6 T900,6 T1200,6" fill="none" stroke="#166534" stroke-width="11" stroke-linecap="round"/><path d="M0,4 Q150,26 300,6 T600,6 T900,6 T1200,6" fill="none" stroke="#22c55e" stroke-width="5" stroke-dasharray="3 6" stroke-linecap="round"/><g class="xmas-bulb"><circle cx="75" cy="18" r="5" fill="#ef4444"/><circle cx="225" cy="18" r="5" fill="#fbbf24"/><circle cx="375" cy="18" r="5" fill="#38bdf8"/><circle cx="525" cy="18" r="5" fill="#34d399"/><circle cx="675" cy="18" r="5" fill="#f43f5e"/><circle cx="825" cy="18" r="5" fill="#fbbf24"/><circle cx="975" cy="18" r="5" fill="#38bdf8"/><circle cx="1125" cy="18" r="5" fill="#34d399"/></g><g class="xmas-bulb"><circle cx="150" cy="22" r="5" fill="#38bdf8"/><circle cx="300" cy="13" r="5" fill="#ef4444"/><circle cx="450" cy="22" r="5" fill="#fbbf24"/><circle cx="600" cy="13" r="5" fill="#34d399"/><circle cx="750" cy="22" r="5" fill="#38bdf8"/><circle cx="900" cy="13" r="5" fill="#ef4444"/><circle cx="1050" cy="22" r="5" fill="#fbbf24"/></g></svg></div>
+<body><canvas id="snow-canvas"></canvas><div class="xmas-top"><svg viewBox="0 0 1200 95" preserveAspectRatio="none"><defs><filter id="gl"><feGaussianBlur stdDeviation="2.5"/></filter></defs><path d="M0,12 Q150,36 300,14 T600,14 T900,14 T1200,12" fill="none" stroke="#14532d" stroke-width="18" stroke-linecap="round"/><path d="M0,12 Q150,36 300,14 T600,14 T900,14 T1200,12" fill="none" stroke="#cbd5e1" stroke-width="14" stroke-dasharray="4 7" stroke-linecap="round"/><path d="M18,12 Q34,48 22,86" fill="none" stroke="#14532d" stroke-width="16" stroke-linecap="round"/><path d="M18,12 Q34,48 22,86" fill="none" stroke="#e2e8f0" stroke-width="11" stroke-dasharray="3 6" stroke-linecap="round"/><path d="M1182,12 Q1166,48 1178,86" fill="none" stroke="#14532d" stroke-width="16" stroke-linecap="round"/><path d="M1182,12 Q1166,48 1178,86" fill="none" stroke="#e2e8f0" stroke-width="11" stroke-dasharray="3 6" stroke-linecap="round"/><g class="warm-dot" filter="url(#gl)"><circle cx="24" cy="45" r="5" fill="#fde047"/><circle cx="23" cy="72" r="5" fill="#fbbf24"/><circle cx="110" cy="24" r="5" fill="#fde047"/><circle cx="240" cy="22" r="5" fill="#fbbf24"/><circle cx="390" cy="24" r="5" fill="#fde047"/><circle cx="540" cy="20" r="5" fill="#fbbf24"/><circle cx="690" cy="24" r="5" fill="#fde047"/><circle cx="840" cy="20" r="5" fill="#fbbf24"/><circle cx="990" cy="24" r="5" fill="#fde047"/><circle cx="1110" cy="22" r="5" fill="#fbbf24"/><circle cx="1176" cy="45" r="5" fill="#fde047"/><circle cx="1177" cy="72" r="5" fill="#fbbf24"/></g><g class="warm-dot"><circle cx="24" cy="45" r="2.5" fill="#fffbeb"/><circle cx="23" cy="72" r="2.5" fill="#fffbeb"/><circle cx="110" cy="24" r="2.5" fill="#fffbeb"/><circle cx="240" cy="22" r="2.5" fill="#fffbeb"/><circle cx="390" cy="24" r="2.5" fill="#fffbeb"/><circle cx="540" cy="20" r="2.5" fill="#fffbeb"/><circle cx="690" cy="24" r="2.5" fill="#fffbeb"/><circle cx="840" cy="20" r="2.5" fill="#fffbeb"/><circle cx="990" cy="24" r="2.5" fill="#fffbeb"/><circle cx="1110" cy="22" r="2.5" fill="#fffbeb"/><circle cx="1176" cy="45" r="2.5" fill="#fffbeb"/><circle cx="1177" cy="72" r="2.5" fill="#fffbeb"/></g></svg></div>
 
 
 <div class="side-star side-left" style="cursor:pointer" onclick="openPlayer(4)">
@@ -365,6 +367,7 @@ function missAim() {
   aimShots++;
   document.getElementById('aim-acc').textContent = Math.round((aimHits / aimShots) * 100) + '%';
 }
+(function(){var c=document.getElementById('snow-canvas'),x=c.getContext('2d'),w,h,f=[];function rs(){w=c.width=innerWidth;h=c.height=innerHeight}rs();addEventListener('resize',rs);for(var i=0;i<55;i++)f.push({x:Math.random()*w,y:Math.random()*h,r:Math.random()*2.2+1,s:Math.random()*0.9+0.4,d:Math.random()*2});setInterval(function(){x.clearRect(0,0,w,h);x.fillStyle='rgba(255,255,255,0.65)';x.beginPath();for(var i=0;i<f.length;i++){var p=f[i];x.moveTo(p.x,p.y);x.arc(p.x,p.y,p.r,0,Math.PI*2);p.y+=p.s;p.x+=Math.sin(p.y*0.015+p.d)*0.4;if(p.y>h){p.y=-5;p.x=Math.random()*w}}x.fill()},30)})();
 
 </script>
 </body>
