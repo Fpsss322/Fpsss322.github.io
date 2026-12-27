@@ -264,13 +264,15 @@ function openPlayer(i) {
   document.getElementById('m-stat').textContent = stats[i];
   document.getElementById('m-kd').textContent = kds[i];
   document.getElementById('m-hs').textContent = hss[i];
-  document.getElementById('m-bio').textContent = bios[i];  var cfgs = [
+  document.getElementById('m-bio').textContent = bios[i];  
+      var cfgs = [
     {res:"16:9 (Native)", dpi:"1000", sens:"1.35", edpi:"1350", vm:"Стандарт", ch:""},
-    {res:"4:3 • 1280×1024", dpi:"800", sens:"1.10", edpi:"880", vm:"viewmodel_fov 68; viewmodel_offset_x 2.5; viewmodel_offset_y -2; viewmodel_offset_z -2;", ch:"CSUfDWr7EJNPNyFDcDZaT9woqtBq3HUVMrPyYoRJcGtozA"},
-    {res:"4:3 • 1280×1024", dpi:"800", sens:"1.15", edpi:"920", vm:"viewmodel_fov 68; viewmodel_offset_x 2.5; viewmodel_offset_y 0; viewmodel_offset_z -1.5; viewmodel_presetpos 2;", ch:"CSbTEaGDR5GhNAifhXfx8dnavVdRCvsLSCeTDvSS8ndJQE"},
+    {res:"4:3 • 1280×960", dpi:"800", sens:"1.10", edpi:"880", vm:"viewmodel_fov 68; viewmodel_offset_x 2.5; viewmodel_offset_y -2; viewmodel_offset_z -2;", ch:"CSUfDWr7EJNPNyFDcDZaT9woqtBq3HUVMrPyYoRJcGtozA"},
+    {res:"4:3 • 1280×960", dpi:"800", sens:"1.15", edpi:"920", vm:"viewmodel_fov 68; viewmodel_offset_x 2.5; viewmodel_offset_y 0; viewmodel_offset_z -1.5; viewmodel_presetpos 2;", ch:"CSbTEaGDR5GhNAifhXfx8dnavVdRCvsLSCeTDvSS8ndJQE"},
     {res:"4:3 (растяг)", dpi:"—", sens:"1.67", edpi:"—", vm:"Стандарт", ch:"CSNKNHauB53fLyJDQpbcEpG3XNSNdwu8nOLqxs8Zk5bq9f"},
-    {res:"4:3 • 1280×1024", dpi:"800", sens:"1.28", edpi:"1024", vm:"viewmodel_fov 68; viewmodel_offset_x 2.5; viewmodel_offset_y 0; viewmodel_offset_z -2; viewmodel_presetpos 0;", ch:"CSGNEeqn4GjWExbuYBxJPx5DsYYqONGV7S3jWGvCB6zeGG"}
+    {res:"4:3 • 1280×960", dpi:"800", sens:"1.28", edpi:"1024", vm:"viewmodel_fov 68; viewmodel_offset_x 2.5; viewmodel_offset_y 0; viewmodel_offset_z -2; viewmodel_presetpos 0;", ch:"CSGNEeqn4GjWExbuYBxJPx5DsYYqONGV7S3jWGvCB6zeGG"}
   ];
+
   var c = cfgs[i], box = document.getElementById('m-cfg'), btn = document.getElementById('cfg-btn');
   box.style.display = 'none'; btn.textContent = 'Показать конфиг';
   var h = '<div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:8px;color:#cbd5e1">' +
