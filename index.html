@@ -307,20 +307,21 @@ function openPlayer(i) {
 
   var c = cfgs[i], box = document.getElementById('m-cfg'), btn = document.getElementById('cfg-btn');
   box.style.display = 'none'; btn.textContent = 'Показать конфиг';
-  var h = '<div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:8px;color:#cbd5e1">' +
+   var h = '<div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:8px;color:#cbd5e1">' +
     '<div><span style="color:#64748b">Разрешение:</span> <b>' + c.res + '</b></div>' +
     '<div><span style="color:#64748b">DPI / Sens:</span> <b>' + c.dpi + ' / ' + c.sens + '</b></div>' +
     '<div><span style="color:#64748b">eDPI:</span> <b style="color:#34d399">' + c.edpi + '</b></div>' +
     '<div><span style="color:#64748b">Руки:</span> <b>' + (c.vm==='Стандарт'?'Стандарт':'Кастом') + '</b></div></div>';
   if(c.ch){
-    h += '<div style="margin-bottom:8px"><div style="color:#64748b;margin-bottom:3px">Прицел (CS2):</div><div style="display:flex;gap:6px"><input readonly value="' + c.ch + '" style="flex:1;background:#111827;border:1px solid #334155;border-radius:6px;padding:5px 7px;color:#e2e8f0;font-size:11px"><button onclick="navigator.clipboard.writeText(\'' + c.ch + '\');this.textContent=\'Скопировано!\';setTimeout(()=>this.textContent=\'Копия\',1500)" style="background:#2563eb;color:#fff;border:none;border-radius:6px;padding:0 10px;font-weight:700;font-size:11px;cursor:pointer">Копия</button></div></div>';
+    h += '<div style="margin-bottom:8px"><div style="color:#64748b;margin-bottom:3px">Прицел (CS2):</div><div style="display:flex;gap:6px"><input readonly value="' + c.ch + '" style="flex:1;background:#111827;border:1px solid #334155;border-radius:6px;padding:5px 7px;color:#e2e8f0;font-size:11px"><button onclick="navigator.clipboard.writeText(this.previousElementSibling.value);this.textContent=\'Готово!\'" style="background:#2563eb;color:#fff;border:none;border-radius:6px;padding:0 10px;font-weight:700;font-size:11px;cursor:pointer">Копия</button></div></div>';
   } else {
     h += '<div style="color:#64748b;margin-bottom:8px">Прицел: <i>уточняется</i></div>';
   }
   if(c.vm !== 'Стандарт'){
-    h += '<div><div style="color:#64748b;margin-bottom:3px">Viewmodel:</div><div style="display:flex;gap:6px"><input readonly value="' + c.vm + '" style="flex:1;background:#111827;border:1px solid #334155;border-radius:6px;padding:5px 7px;color:#e2e8f0;font-size:11px"><button onclick="navigator.clipboard.writeText(\'' + c.vm + '\');this.textContent=\'Скопировано!\';setTimeout(()=>this.textContent=\'Копия\',1500)" style="background:#059669;color:#fff;border:none;border-radius:6px;padding:0 10px;font-weight:700;font-size:11px;cursor:pointer">Копия</button></div></div>';
+    h += '<div><div style="color:#64748b;margin-bottom:3px">Viewmodel:</div><div style="display:flex;gap:6px"><input readonly value="' + c.vm + '" style="flex:1;background:#111827;border:1px solid #334155;border-radius:6px;padding:5px 7px;color:#e2e8f0;font-size:11px"><button onclick="navigator.clipboard.writeText(this.previousElementSibling.value);this.textContent=\'Готово!\'" style="background:#059669;color:#fff;border:none;border-radius:6px;padding:0 10px;font-weight:700;font-size:11px;cursor:pointer">Копия</button></div></div>';
   }
   box.innerHTML = h;
+
 
   var v = valsAll[i].split(","), lbl = "Rating|Firepower|Entry|Utility|Clutch".split("|");
   var cx = 135, cy = 115, r = 70, pts = "", txt = "", web = "";
