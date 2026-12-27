@@ -151,7 +151,14 @@ body.light .s-title,body.light .s-nick{color:#111827}
   <h2 style="margin-bottom:10px">НОВОСТИ КЛУБА</h2>
   <div style="display:flex;flex-direction:column;gap:8px">
         <div onclick="var p=this.querySelector('p');p.style.display=p.style.display==='none'?'block':'none'" style="background:#111625;border:1px solid #232b42;border-left:3px solid #22c55e;border-radius:10px;padding:11px 14px;cursor:pointer">
+              <div><span style="background:rgba(245,158,11,.15);color:#fbbf24;font-size:10px;font-weight:800;padding:2px 6px;border-radius:5px;margin-right:8px">МАТЧ ДНЯ</span><b style="color:#f8fafc;font-size:13px">Сегодня в 18:00 — матч против Team Aquatic (замена Team touo)!</b></div>
+        <span style="color:#64748b;font-size:11px;white-space:nowrap">27 дек 2026</span>
+      </div>
+      <p style="display:none;margin:8px 0 0;color:#94a3b8;font-size:12px;line-height:1.45">После технической победы над Team touo (2:0 W/O) капитан bul1ka договорился о серии против крепкого состава Team Aquatic. Старт матча сегодня в 18:00 МСК.</p>
+    </div>
+    <div onclick="var p=this.querySelector('p');p.style.display=p.style.display==='none'?'block':'none'" style="background:#111625;border:1px solid #232b42;border-left:3px solid #34d399;border-radius:10px;padding:11px 14px;cursor:pointer">
       <div style="display:flex;align-items:center;justify-content:space-between;gap:8px">
+
         <div><span style="background:rgba(34,197,94,.15);color:#34d399;font-size:10px;font-weight:800;padding:2px 6px;border-radius:5px;margin-right:8px">ТЕХ. ПОБЕДА</span><b style="color:#f8fafc;font-size:13px">Team touo сдались — техпобеда 2:0 (стрик 3–0!), ищем замену на 17:00</b></div>
         <span style="color:#64748b;font-size:11px;white-space:nowrap">27 дек 2026</span>
       </div>
@@ -208,11 +215,12 @@ body.light .s-title,body.light .s-nick{color:#111827}
 
 
 <div id="p2" class="page">
-     <h2>СЛЕДУЮЩИЙ МАТЧ</h2>
+       <h2>СЛЕДУЮЩИЙ МАТЧ</h2>
   <div class="tourney">
-    <div><div style="color:#38bdf8;font-size:11px;font-weight:800">РАСПИСАНИЕ • BO3</div><strong style="font-size:18px">Новый соперник уточняется</strong><br><span style="color:#9ca3af;font-size:14px">Следующий матч Team Eclipse будет объявлен в ближайшее время</span></div>
-    <div class="ttime" style="background:rgba(56,189,248,.12);color:#38bdf8;border-color:rgba(56,189,248,.35)">СКОРО</div>
+    <div><div style="color:#fbbf24;font-size:11px;font-weight:800">ОФИЦИАЛЬНЫЙ МАТЧ • BO3</div><strong style="font-size:18px">Team Eclipse vs Team Aquatic</strong><br><span style="color:#9ca3af;font-size:14px">Сегодня, 27 декабря в 18:00 МСК • Замена Team touo</span></div>
+    <div class="ttime" id="t-timer">СЕГОДНЯ • 18:00</div>
   </div>
+
 
   <h2>ИСТОРИЯ МАТЧЕЙ</h2>
   <div class="match" style="cursor:pointer" onclick="openMatch(2)"><div><strong>Team Eclipse vs Team touo (BO3)</strong><br><span style="color:#9ca3af;font-size:14px">Воскресенье, 27 декабря • Техническое поражение соперника • Нажми для протокола</span></div><div class="mscore" style="color:#34d399">2 : 0 (W/O)</div></div>
