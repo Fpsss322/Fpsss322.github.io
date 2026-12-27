@@ -176,17 +176,18 @@ body.light .s-title,body.light .s-nick{color:#111827}
 
 <h2>ОСНОВНОЙ СОСТАВ (НАЖМИ НА ИГРОКА)</h2>
   <div class="grid">
-    <div class="card" onclick="openPlayer(0)"><div class="tag">ECL-CS</div><div class="nick">bul1ka</div><div class="role">IGL / 2nd AWPer</div><div class="stat">1.35 Rating</div><div class="hint">Открыть диаграмму →</div></div>
-    <div class="card" onclick="openPlayer(1)"><div class="tag">ECL-CS</div><div class="nick">fps</div><div class="role">Entry Fragger</div><div class="stat">1.38 Rating • 55% HS</div><div class="hint">Открыть диаграмму →</div></div>
-        <div class="card" onclick="openPlayer(2)"><div class="tag">ECL-CS</div><div class="nick">nOXi666</div><div class="role">Support</div><div class="stat">1.37 Rating</div><div class="hint">Открыть диаграмму →</div></div>
-    <div class="card" onclick="openPlayer(3)"><div class="tag">ECL-CS</div><div class="nick">ZAVARKKKKA</div><div class="role">Site Anchor</div><div class="stat">1.18 Rating</div><div class="hint">Открыть диаграмму →</div></div>
-    <div class="card" onclick="openPlayer(4)"><div class="tag">ECL-CS</div><div class="nick">SpraY54</div><div class="role">Main AWPer</div><div class="stat">1.77 Rating</div><div class="hint">Открыть диаграмму →</div></div>
+        <div class="card" onclick="openPlayer(0)"><div class="tag">ECL-CS</div><div class="nick">bul1ka</div><div class="role">IGL / 2nd AWPer</div><div class="stat">1.18 Rating</div><div class="hint">Открыть диаграмму →</div></div>
+    <div class="card" onclick="openPlayer(1)"><div class="tag">ECL-CS</div><div class="nick">fps</div><div class="role">Entry Fragger</div><div class="stat">1.42 Rating • 64% HS</div><div class="hint">Открыть диаграмму →</div></div>
+    <div class="card" onclick="openPlayer(2)"><div class="tag">ECL-CS</div><div class="nick">nOXi666</div><div class="role">Support</div><div class="stat">1.28 Rating</div><div class="hint">Открыть диаграмму →</div></div>
+    <div class="card" onclick="openPlayer(3)"><div class="tag">ECL-CS</div><div class="nick">yrchk</div><div class="role">Site Anchor</div><div class="stat">0.76 Rating • 0.55 K/D</div><div class="hint">Открыть диаграмму →</div></div>
+    <div class="card" onclick="openPlayer(4)"><div class="tag">ECL-CS</div><div class="nick">SpraY54</div><div class="role">Main AWPer</div><div class="stat">1.48 Rating</div><div class="hint">Открыть диаграмму →</div></div>
 
   </div>  <h2>АКАДЕМИЧЕСКИЙ СОСТАВ (ECL ACADEMY)</h2>
   <div class="grid">
     <div class="card" style="cursor:default"><div class="tag" style="color:#38bdf8">ECL-ACD</div><div class="nick">Cheshuyka</div><div class="role">Academy Roster</div><div class="stat" style="color:#9ca3af">Ожидается дебют</div></div>
     <div class="card" style="cursor:default"><div class="tag" style="color:#38bdf8">ECL-ACD</div><div class="nick">Zabour</div><div class="role">Academy Roster</div><div class="stat" style="color:#9ca3af">Ожидается дебют</div></div>
-    <div class="card" style="cursor:default"><div class="tag" style="color:#38bdf8">ECL-ACD</div><div class="nick">yrchk</div><div class="role">Academy Roster</div><div class="stat" style="color:#9ca3af">Ожидается дебют</div></div>
+        <div class="card" style="cursor:default"><div class="tag" style="color:#38bdf8">ECL-ACD</div><div class="nick">ZAVARKKKKA</div><div class="role">Academy Roster</div><div class="stat" style="color:#9ca3af">Переведён из основы</div></div>
+
     <div class="card" style="cursor:default"><div class="tag" style="color:#38bdf8">ECL-ACD</div><div class="nick">Fleviris666</div><div class="role">Academy Roster</div><div class="stat" style="color:#9ca3af">Ожидается дебют</div></div>
     <div class="card" style="cursor:default"><div class="tag" style="color:#38bdf8">ECL-ACD</div><div class="nick">krosfols</div><div class="role">Academy Roster</div><div class="stat" style="color:#9ca3af">Ожидается дебют</div></div>
   </div>  <div style="margin-top:14px;background:rgba(56,189,248,.07);border:1px dashed rgba(56,189,248,.4);border-radius:14px;padding:16px 20px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px">
@@ -285,16 +286,16 @@ function openTab(id, el) {
 }
 function closeModal() { document.getElementById('modal').classList.remove('open'); }
 function openPlayer(i) {
-  var names = "bul1ka|fps|nOXi666|ZAVARKKKKA|SpraY54".split("|");
+   var names = "bul1ka|fps|nOXi666|yrchk|SpraY54".split("|");
   var roles = "IGL / 2nd AWPer|Entry Fragger|Support|Site Anchor|Main AWPer".split("|");
-     var stats = "1.35 Rating (BO3)|1.39 Rating • 55% HS|1.37 Rating • Top 1 Anubis|1.18 Rating (BO3)|1.77 Rating • 1.87 K/D".split("|");
-  var kds = "1.45 K/D (29-20)|1.32 K/D (33-25)|1.29 K/D (31-24)|1.04 K/D (26-25)|1.87 K/D (43-23)".split("|");
-   var valsAll = "84,80,76,82,88|86,88,96,79,85|85,78,74,88,87|75,74,82,85,80|92,90,78,85,89".split("|");
+  var stats = "1.18 Rating (BO3)|1.42 Rating • 64% HS|1.28 Rating|0.76 Rating (0.93 Ancient)|1.48 Rating • 1.24 K/D".split("|");
+  var kds = "0.93 K/D (40-43)|1.23 K/D (55-45)|1.10 K/D (54-49)|0.55 K/D (16-29)|1.24 K/D (59-48)".split("|");
+  var valsAll = "74,72,68,75,80|88,90,96,82,87|82,78,74,85,84|64,68,58,72,65|82,80,70,76,78".split("|");
+  var hss = "47%|64% (86% Ancient)|44%|46% (78% Ancient)|42%".split("|");
 
-      var hss = "52%|55% (60% Nuke)|39%|27%|28%".split("|");
 
 
-  var bios = "Капитан и координатор Team Eclipse. Отвечает за тактику, коллы и второй AWP.|Основной энтри-фраггер состава. Открывает пленты на первом контакте с высоким HS%.|Опорный саппорт команды. Топ-1 карты de_anubis (20-10) и лучший клатчер.|Надёжный опорник плентов. Забирает ключевые дуэли в защите.|Главный снайпер Team Eclipse. Лучший рейтинг 1.77 и 1.87 K/D в серии против team_QweenS.".split("|");
+    var bios = "Капитан и координатор Team Eclipse. Отвечает за тактику, коллы и второй AWP.|Основной энтри-фраггер состава. Открывает пленты на первом контакте с высоким HS% и 1.20 Rating против 10 lvl FACEIT.|Опорный саппорт команды. Топ-1 карты de_anubis (20-11) и стабильная игра на разменах.|Новый опорник основного состава, переведённый из ECL Academy. Дебютировал против 10 lvl FACEIT, став лучшим в команде на de_ancient (0.93 Rating, 78% HS).|Основной снайпер Team Eclipse. Выступает с AWP и контролирует ключевые линии карты.".split("|");
 
  
 
@@ -312,7 +313,8 @@ function openPlayer(i) {
     {res:"4:3 • 1280×1024", dpi:"800", sens:"1.15", edpi:"920", vm:"viewmodel_fov 68; viewmodel_offset_x 2.5; viewmodel_offset_y 0; viewmodel_offset_z -1.5; viewmodel_presetpos 2;", ch:"CSbTEaGDR5GhNAifhXfx8dnavVdRCvsLSCeTDvSS8ndJQE"},
 
    
-    {res:"4:3 (растяг)", dpi:"—", sens:"1.67", edpi:"—", vm:"Стандарт", ch:"CSNKNHauB53fLyJDQpbcEpG3XNSNdwu8nOLqxs8Zk5bq9f"},
+        {res:"Уточняется", dpi:"-", sens:"-", edpi:"-", vm:"Стандарт", ch:""},
+
     {res:"4:3 • 1280×960", dpi:"800", sens:"1.28", edpi:"1024", vm:"viewmodel_fov 68; viewmodel_offset_x 2.5; viewmodel_offset_y 0; viewmodel_offset_z -2; viewmodel_presetpos 0;", ch:"CSGNEeqn4GjWExbuYBxJPx5DsYYqONGV7S3jWGvCB6zeGG"}
   ];
 
