@@ -446,7 +446,7 @@ function missAim() {
   aimShots++;
   document.getElementById('aim-acc').textContent = Math.round((aimHits / aimShots) * 100) + '%';
 }
-(function(){var c=document.getElementById('snow-canvas'),x=c.getContext('2d'),w,h,f=[];function rs(){w=c.width=innerWidth;h=c.height=innerHeight}rs();addEventListener('resize',rs);for(var i=0;i<55;i++)f.push({x:Math.random()*w,y:Math.random()*h,r:Math.random()*2.2+1,s:Math.random()*0.9+0.4,d:Math.random()*2});setInterval(function(){x.clearRect(0,0,w,h);x.fillStyle='rgba(255,255,255,0.65)';x.beginPath();for(var i=0;i<f.length;i++){var p=f[i];x.moveTo(p.x,p.y);x.arc(p.x,p.y,p.r,0,Math.PI*2);p.y+=p.s;p.x+=Math.sin(p.y*0.015+p.d)*0.4;if(p.y>h){p.y=-5;p.x=Math.random()*w}}x.fill()},30)})();
+(function(){var c=document.getElementById('snow-canvas');if(!c)return;var x=c.getContext('2d'),w,h,f=[];function rs(){w=c.width=innerWidth;h=c.height=innerHeight}rs();addEventListener('resize',rs);for(var i=0;i<75;i++)f.push({x:Math.random()*w,y:Math.random()*h,r:Math.random()*2.5+1,s:Math.random()*0.9+0.3,d:Math.random()*2});(function lp(){x.clearRect(0,0,w,h);x.fillStyle='rgba(255,255,255,0.65)';x.beginPath();for(var i=0;i<f.length;i++){var p=f[i];x.moveTo(p.x,p.y);x.arc(p.x,p.y,p.r,0,Math.PI*2);p.y+=p.s;p.x+=Math.sin(p.y*0.01)*0.4;if(p.y>h){p.y=-5;p.x=Math.random()*w}}x.fill();requestAnimationFrame(lp)})();})();
 
 </script>
 </body>
