@@ -176,11 +176,11 @@ body.light .s-title,body.light .s-nick{color:#111827}
 
 <h2>ОСНОВНОЙ СОСТАВ (НАЖМИ НА ИГРОКА)</h2>
   <div class="grid">
-        <div class="card" onclick="openPlayer(0)"><div class="tag">ECL-CS</div><div class="nick">bul1ka</div><div class="role">IGL / 2nd AWPer</div><div class="stat">1.18 Rating</div><div class="hint">Открыть диаграмму →</div></div>
-    <div class="card" onclick="openPlayer(1)"><div class="tag">ECL-CS</div><div class="nick">fps</div><div class="role">Entry Fragger</div><div class="stat">1.42 Rating • 64% HS</div><div class="hint">Открыть диаграмму →</div></div>
-    <div class="card" onclick="openPlayer(2)"><div class="tag">ECL-CS</div><div class="nick">nOXi666</div><div class="role">Support</div><div class="stat">1.28 Rating</div><div class="hint">Открыть диаграмму →</div></div>
-    <div class="card" onclick="openPlayer(3)"><div class="tag">ECL-CS</div><div class="nick">yrchk</div><div class="role">Site Anchor</div><div class="stat">0.76 Rating • 0.55 K/D</div><div class="hint">Открыть диаграмму →</div></div>
-    <div class="card" onclick="openPlayer(4)"><div class="tag">ECL-CS</div><div class="nick">SpraY54</div><div class="role">Main AWPer</div><div class="stat">1.48 Rating</div><div class="hint">Открыть диаграмму →</div></div>
+           <div class="card" onclick="openPlayer(0)"><div class="tag">ECL-CS</div><div class="nick">bul1ka</div><div class="role">IGL / 2nd AWPer</div><div class="stat">0.94 Rating</div><div class="hint">Открыть диаграмму →</div></div>
+    <div class="card" onclick="openPlayer(1)"><div class="tag">ECL-CS</div><div class="nick">fps</div><div class="role">Entry Fragger</div><div class="stat">1.22 Rating • 64% HS</div><div class="hint">Открыть диаграмму →</div></div>
+    <div class="card" onclick="openPlayer(2)"><div class="tag">ECL-CS</div><div class="nick">nOXi666</div><div class="role">Support</div><div class="stat">1.27 Rating</div><div class="hint">Открыть диаграмму →</div></div>
+    <div class="card" onclick="openPlayer(3)"><div class="tag">ECL-CS</div><div class="nick">yrchk</div><div class="role">Site Anchor</div><div class="stat">0.98 Rating • 0.55 K/D</div><div class="hint">Открыть диаграмму →</div></div>
+    <div class="card" onclick="openPlayer(4)"><div class="tag">ECL-CS</div><div class="nick">SpraY54</div><div class="role">Main AWPer</div><div class="stat">1.28 Rating</div><div class="hint">Открыть диаграмму →</div></div>
 
   </div>  <h2>АКАДЕМИЧЕСКИЙ СОСТАВ (ECL ACADEMY)</h2>
   <div class="grid">
@@ -288,9 +288,10 @@ function closeModal() { document.getElementById('modal').classList.remove('open'
 function openPlayer(i) {
    var names = "bul1ka|fps|nOXi666|yrchk|SpraY54".split("|");
   var roles = "IGL / 2nd AWPer|Entry Fragger|Support|Site Anchor|Main AWPer".split("|");
-  var stats = "1.18 Rating (BO3)|1.42 Rating • 64% HS|1.28 Rating|0.76 Rating (0.93 Ancient)|1.48 Rating • 1.24 K/D".split("|");
-  var kds = "0.93 K/D (40-43)|1.23 K/D (55-45)|1.10 K/D (54-49)|0.55 K/D (16-29)|1.24 K/D (59-48)".split("|");
-  var valsAll = "74,72,68,75,80|88,90,96,82,87|82,78,74,85,84|64,68,58,72,65|82,80,70,76,78".split("|");
+    var stats = "0.94 Rating (BO3)|1.22 Rating • 64% HS|1.27 Rating|0.98 Rating (10 lvl adj.)|1.28 Rating • 1.24 K/D".split("|");
+  var kds = "0.93 K/D (40-43)|1.22 K/D (55-45)|1.10 K/D (54-49)|0.55 K/D (16-29)|1.24 K/D (59-48)".split("|");
+  var valsAll = "68,66,62,70,76|85,88,95,78,84|83,81,76,84,85|72,74,64,76,70|80,78,68,75,77".split("|");
+
   var hss = "47%|64% (86% Ancient)|44%|46% (78% Ancient)|42%".split("|");
 
 
