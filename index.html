@@ -137,7 +137,7 @@ body.light .s-title,body.light .s-nick{color:#111827}
     <a class="btn" href="https://steamcommunity.com" target="_blank">Клан в Steam (ECL-CS)</a>
   </div>
   <div class="stats">
-    <div class="sbox"><div class="snum">2</div><div class="slbl">Побед (BO3)</div></div>
+    <div class="sbox"><div class="snum">3</div><div class="slbl">Побед (BO3)</div></div>
     <div class="sbox"><div class="snum" style="color:#fff">0</div><div class="slbl">Поражений</div></div>
     <div class="sbox"><div class="snum">100%</div><div class="slbl">Винрейт</div></div>
   </div>
@@ -149,13 +149,14 @@ body.light .s-title,body.light .s-nick{color:#111827}
   </div><div style="margin:0 auto 24px">
   <h2 style="margin-bottom:10px">НОВОСТИ КЛУБА</h2>
   <div style="display:flex;flex-direction:column;gap:8px">
-    <div onclick="var p=this.querySelector('p');p.style.display=p.style.display==='none'?'block':'none'" style="background:#111625;border:1px solid #232b42;border-left:3px solid #f59e0b;border-radius:10px;padding:11px 14px;cursor:pointer">
+        <div onclick="var p=this.querySelector('p');p.style.display=p.style.display==='none'?'block':'none'" style="background:#111625;border:1px solid #232b42;border-left:3px solid #22c55e;border-radius:10px;padding:11px 14px;cursor:pointer">
       <div style="display:flex;align-items:center;justify-content:space-between;gap:8px">
-        <div><span style="background:rgba(245,158,11,.15);color:#fbbf24;font-size:10px;font-weight:800;padding:2px 6px;border-radius:5px;margin-right:8px">МАТЧ ДНЯ</span><b style="color:#f8fafc;font-size:13px">Сегодня в 17:00 — битва против Team touo (BO3)</b></div>
+        <div><span style="background:rgba(34,197,94,.15);color:#34d399;font-size:10px;font-weight:800;padding:2px 6px;border-radius:5px;margin-right:8px">ТЕХ. ПОБЕДА</span><b style="color:#f8fafc;font-size:13px">Team touo сдались — техпобеда 2:0 (стрик 3–0!), ищем замену на 17:00</b></div>
         <span style="color:#64748b;font-size:11px;white-space:nowrap">27 дек 2026</span>
       </div>
-      <p style="display:none;margin:8px 0 0;color:#94a3b8;font-size:12px;line-height:1.45">Основной состав Team Eclipse выходит на серию за выход на 3-0. Сбор в Discord за 30 минут до старта, разминка в ECL Aim Trainer обязательна.</p>
+      <p style="display:none;margin:8px 0 0;color:#94a3b8;font-size:12px;line-height:1.45">Соперники из Team touo отказались от серии и получили техническое поражение (2:0 в пользу Team Eclipse). Капитан bul1ka уже подбирает новую команду для спарринга сегодня в 17:00.</p>
     </div>
+
 
     <div onclick="var p=this.querySelector('p');p.style.display=p.style.display==='none'?'block':'none'" style="background:#111625;border:1px solid #232b42;border-left:3px solid #38bdf8;border-radius:10px;padding:11px 14px;cursor:pointer">
       <div style="display:flex;align-items:center;justify-content:space-between;gap:8px">
@@ -204,15 +205,15 @@ body.light .s-title,body.light .s-nick{color:#111827}
 </div>
 
 <div id="p2" class="page">
-  <h2>ТУРНИРНЫЙ МАТЧ</h2>
+   <h2>ТУРНИРНЫЙ МАТЧ</h2>
   <div class="tourney">
-    <div><div style="color:#fbbf24;font-size:11px;font-weight:800">ТУРНИРНЫЙ МАТЧ • BO3</div><strong style="font-size:19px">Team Eclipse vs Team touo</strong><br><span style="color:#d1d5db;font-size:14px">Воскресенье, 27 декабря • 17:00 МСК</span></div>
-        <div class="ttime" id="t-timer">ВС 17:00 • BO3</div>
-
+    <div><div style="color:#fbbf24;font-size:11px;font-weight:800">ПОИСК ЗАМЕНЫ • BO3</div><strong style="font-size:18px">Team Eclipse vs TBD (Замена Team touo)</strong><br><span style="color:#9ca3af;font-size:14px">Воскресенье, 27 декабря • Team touo сдались (2:0 W/O), подбираем соперника</span></div>
+    <div class="ttime" id="t-timer">ВС 17:00 • BO3</div>
   </div>
   <h2>ИСТОРИЯ МАТЧЕЙ</h2>
-    <div class="match" style="cursor:pointer" onclick="openMatch(1)"><div><strong>Team Eclipse vs team_QweenS — Реванш (BO3)</strong><br><span style="color:#9ca3af;font-size:14px">Суббота, 26 декабря • Отказ соперника • Нажми для протокола →</span></div><div class="win">WIN 2 : 0 (FF)</div></div>
-  <div class="match" style="cursor:pointer" onclick="openMatch(0)"><div><strong>Team Eclipse vs team_QweenS (BO3)</strong><br><span style="color:#9ca3af;font-size:14px">Пятница, 25 декабря • de_nuke (13:6) • de_anubis (13:6) • Нажми для таба →</span></div><div class="win">WIN 2 : 0</div></div>
+  <div class="match" style="cursor:pointer" onclick="openMatch(2)"><div><strong>Team Eclipse vs Team touo (BO3)</strong><br><span style="color:#9ca3af;font-size:14px">Воскресенье, 27 декабря • Техническое поражение соперника • Нажми для протокола</span></div><div class="mscore" style="color:#34d399">2 : 0 (W/O)</div></div>
+  <div class="match" style="cursor:pointer" onclick="openMatch(1)"><div><strong>Team Eclipse vs team_QweenS - Реванш (BO3)</strong><br><span style="color:#9ca3af;font-size:14px">Суббота, 26 декабря • Отказ соперника • Нажми для протокола</span></div><div class="mscore" style="color:#34d399">2 : 0 (W/O)</div></div>
+  <div class="match" style="cursor:pointer" onclick="openMatch(0)"><div><strong>Team Eclipse vs team_QweenS (BO3)</strong><br><span style="color:#9ca3af;font-size:14px">Пятница, 25 декабря • de_nuke (13:6) • de_anubis (13:8) • Нажми для протокола</span></div><div class="mscore" style="color:#34d399">2 : 0</div></div>
 
 </div>
 <div id="p3" class="page">
@@ -375,7 +376,12 @@ function showMap(m) {
   document.getElementById('mm-body').innerHTML = html;
 }
 function openMatch(idx) {
-  if (idx === 1) {
+  if (idx === 2) {
+    document.getElementById('mm-title').textContent = 'Team Eclipse 2 : 0 Team touo (FF)';
+    document.getElementById('mm-sub').textContent = 'Воскресенье, 27 декабря • Техническая победа';
+    document.getElementById('mm-tabs').innerHTML = '';
+    document.getElementById('mm-body').innerHTML = '<div class="m-bio">Соперник <b>Team touo</b> отказался от проведения серии и сдался до старта матча. Клубу <b>Team Eclipse</b> присуждена техническая победа <b>2:0 (FF)</b>, стрик побед продлён до 3–0.</div>';
+  } else if (idx === 1) {
     document.getElementById('mm-title').textContent = 'Team Eclipse 2 : 0 team_QweenS (FF)';
     document.getElementById('mm-sub').textContent = 'Суббота, 26 декабря • Техническая победа';
     document.getElementById('mm-tabs').innerHTML = '';
@@ -383,11 +389,12 @@ function openMatch(idx) {
   } else {
     document.getElementById('mm-title').textContent = 'Team Eclipse 2 : 0 team_QweenS';
     document.getElementById('mm-sub').textContent = 'Пятница, 25 декабря • BO3';
-    document.getElementById('mm-tabs').innerHTML = '<button id="mt1" class="tab active" onclick="showMap(1)">de_nuke (13:6)</button><button id="mt2" class="tab" onclick="showMap(2)">de_anubis (13:6)</button>';
+    document.getElementById('mm-tabs').innerHTML = '<button id="mt1" class="tab active" onclick="showMap(1)">de_nuke (13:6)</button><button id="mt2" class="tab" onclick="showMap(2)">de_anubis (13:8)</button>';
     showMap(1);
   }
   document.getElementById('match-modal').classList.add('open');
 }
+
 
 
 setInterval(function() {
