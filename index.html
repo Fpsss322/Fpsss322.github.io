@@ -221,7 +221,9 @@ body.light .s-title,body.light .s-nick{color:#111827}
     <div class="m-row"><span style="color:#9ca3af">K/D Ratio:</span><span id="m-kd" style="font-weight:700"></span></div>
     <div class="m-row"><span style="color:#9ca3af">Хедшоты (HS%):</span><span id="m-hs" style="font-weight:700"></span></div>
     <div class="m-bio" id="m-bio"></div>
-  </div>
+      <button id="cfg-btn" onclick="var b=document.getElementById('m-cfg');b.style.display=b.style.display==='none'?'block':'none';this.textContent=b.style.display==='none'?'Показать конфиг':'Скрыть конфиг'" style="width:100%;margin-top:12px;padding:9px;border-radius:10px;border:1px solid rgba(56,189,248,.4);background:rgba(56,189,248,.12);color:#38bdf8;font-weight:700;font-size:13px;cursor:pointer">Показать конфиг</button>
+    <div id="m-cfg" style="display:none;margin-top:10px;padding:12px;border-radius:10px;background:#0b0f19;border:1px solid #1e293b;text-align:left;font-size:12px"></div>
+</div>
 </div><div class="modal-bg" id="match-modal" onclick="if(event.target===this)closeMatch()">
   <div class="modal" style="max-width:560px">
     <button class="close-btn" onclick="closeMatch()">✕</button>
@@ -230,8 +232,12 @@ body.light .s-title,body.light .s-nick{color:#111827}
     <div class="m-role" id="mm-sub"></div>
     <div id="mm-tabs" style="display:flex;gap:8px;margin:8px 0 12px"></div>
     <div id="mm-body" style="overflow-x:auto"></div>
-  </div>
-</div>
+    
+
+    </div>
+
+</div>   
+
 
 
 <script>
@@ -258,7 +264,30 @@ function openPlayer(i) {
   document.getElementById('m-stat').textContent = stats[i];
   document.getElementById('m-kd').textContent = kds[i];
   document.getElementById('m-hs').textContent = hss[i];
-  document.getElementById('m-bio').textContent = bios[i];
+  document.getElementById('m-bio').textContent = bios[i];  var cfgs = [
+    {res:"16:9 (Native)", dpi:"1000", sens:"1.35", edpi:"1350", vm:"Стандарт", ch:""},
+    {res:"4:3 • 1280×1024", dpi:"800", sens:"1.10", edpi:"880", vm:"viewmodel_fov 68; viewmodel_offset_x 2.5; viewmodel_offset_y -2; viewmodel_offset_z -2;", ch:"CSUfDWr7EJNPNyFDcDZaT9woqtBq3HUVMrPyYoRJcGtozA"},
+    {res:"4:3 • 1280×1024", dpi:"800", sens:"1.15", edpi:"920", vm:"viewmodel_fov 68; viewmodel_offset_x 2.5; viewmodel_offset_y 0; viewmodel_offset_z -1.5; viewmodel_presetpos 2;", ch:"CSbTEaGDR5GhNAifhXfx8dnavVdRCvsLSCeTDvSS8ndJQE"},
+    {res:"4:3 (растяг)", dpi:"—", sens:"1.67", edpi:"—", vm:"Стандарт", ch:"CSNKNHauB53fLyJDQpbcEpG3XNSNdwu8nOLqxs8Zk5bq9f"},
+    {res:"4:3 • 1280×1024", dpi:"800", sens:"1.28", edpi:"1024", vm:"viewmodel_fov 68; viewmodel_offset_x 2.5; viewmodel_offset_y 0; viewmodel_offset_z -2; viewmodel_presetpos 0;", ch:"CSGNEeqn4GjWExbuYBxJPx5DsYYqONGV7S3jWGvCB6zeGG"}
+  ];
+  var c = cfgs[i], box = document.getElementById('m-cfg'), btn = document.getElementById('cfg-btn');
+  box.style.display = 'none'; btn.textContent = 'Показать конфиг';
+  var h = '<div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:8px;color:#cbd5e1">' +
+    '<div><span style="color:#64748b">Разрешение:</span> <b>' + c.res + '</b></div>' +
+    '<div><span style="color:#64748b">DPI / Sens:</span> <b>' + c.dpi + ' / ' + c.sens + '</b></div>' +
+    '<div><span style="color:#64748b">eDPI:</span> <b style="color:#34d399">' + c.edpi + '</b></div>' +
+    '<div><span style="color:#64748b">Руки:</span> <b>' + (c.vm==='Стандарт'?'Стандарт':'Кастом') + '</b></div></div>';
+  if(c.ch){
+    h += '<div style="margin-bottom:8px"><div style="color:#64748b;margin-bottom:3px">Прицел (CS2):</div><div style="display:flex;gap:6px"><input readonly value="' + c.ch + '" style="flex:1;background:#111827;border:1px solid #334155;border-radius:6px;padding:5px 7px;color:#e2e8f0;font-size:11px"><button onclick="navigator.clipboard.writeText(\'' + c.ch + '\');this.textContent=\'Скопировано!\';setTimeout(()=>this.textContent=\'Копия\',1500)" style="background:#2563eb;color:#fff;border:none;border-radius:6px;padding:0 10px;font-weight:700;font-size:11px;cursor:pointer">Копия</button></div></div>';
+  } else {
+    h += '<div style="color:#64748b;margin-bottom:8px">Прицел: <i>уточняется</i></div>';
+  }
+  if(c.vm !== 'Стандарт'){
+    h += '<div><div style="color:#64748b;margin-bottom:3px">Viewmodel:</div><div style="display:flex;gap:6px"><input readonly value="' + c.vm + '" style="flex:1;background:#111827;border:1px solid #334155;border-radius:6px;padding:5px 7px;color:#e2e8f0;font-size:11px"><button onclick="navigator.clipboard.writeText(\'' + c.vm + '\');this.textContent=\'Скопировано!\';setTimeout(()=>this.textContent=\'Копия\',1500)" style="background:#059669;color:#fff;border:none;border-radius:6px;padding:0 10px;font-weight:700;font-size:11px;cursor:pointer">Копия</button></div></div>';
+  }
+  box.innerHTML = h;
+
   var v = valsAll[i].split(","), lbl = "Rating|Firepower|Entry|Utility|Clutch".split("|");
   var cx = 135, cy = 115, r = 70, pts = "", txt = "", web = "";
   for (var k = 1; k <= 3; k++) {
