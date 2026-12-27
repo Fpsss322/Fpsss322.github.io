@@ -137,11 +137,12 @@ body.light .s-title,body.light .s-nick{color:#111827}
     <p style="color:#9ca3af">Официальный портал основного состава по Counter-Strike 2</p>
     <a class="btn" href="https://steamcommunity.com" target="_blank">Клан в Steam (ECL-CS)</a>
   </div>
-  <div class="stats">
-    <div class="sbox"><div class="snum">3</div><div class="slbl">Побед (BO3)</div></div>
-    <div class="sbox"><div class="snum" style="color:#fff">0</div><div class="slbl">Поражений</div></div>
-    <div class="sbox"><div class="snum">100%</div><div class="slbl">Винрейт</div></div>
-  </div>
+     <div class="stats">
+      <div class="sbox"><div class="snum">3</div><div class="slbl">Побед (BO3)</div></div>
+      <div class="sbox"><div class="snum" style="color:#f87171">1</div><div class="slbl">Поражений</div></div>
+      <div class="sbox"><div class="snum">75%</div><div class="slbl">Винрейт</div></div>
+    </div>
+
     <div style="background:linear-gradient(135deg,#151a2c,#111524);border:1px solid #2a324d;border-left:4px solid #818cf8;border-radius:16px;padding:22px 24px;margin-bottom:28px;line-height:1.6">
     <div style="font-size:11px;font-weight:800;color:#818cf8;letter-spacing:1.5px;margin-bottom:8px">О КОМАНДЕ • ECL-CS</div>
     <p style="color:#e5e7eb;font-size:15px">
@@ -150,10 +151,11 @@ body.light .s-title,body.light .s-nick{color:#111827}
    <div style="margin:0 auto 24px">
   <h2 style="margin-bottom:10px">НОВОСТИ КЛУБА</h2>
   <div style="display:flex;flex-direction:column;gap:8px">
-        <div onclick="var p=this.querySelector('p');p.style.display=p.style.display==='none'?'block':'none'" style="background:#111625;border:1px solid #232b42;border-left:3px solid #22c55e;border-radius:10px;padding:11px 14px;cursor:pointer">
-              <div><span style="background:rgba(245,158,11,.15);color:#fbbf24;font-size:10px;font-weight:800;padding:2px 6px;border-radius:5px;margin-right:8px">МАТЧ ДНЯ</span><b style="color:#f8fafc;font-size:13px">Сегодня в 18:20 — матч против Team Aquatic (замена Team touo)!</b></div>
+               <div><span style="background:rgba(248,113,113,.15);color:#f87171;font-size:10px;font-weight:800;padding:2px 6px;border-radius:5px;margin-right:8px">ИТОГИ МАТЧА</span><b style="color:#f87171;font-size:13px">Team Eclipse уступает Team Aquatic (0:2) в серии против десяток FACEIT</b></div>
         <span style="color:#64748b;font-size:11px;white-space:nowrap">27 дек 2026</span>
       </div>
+      <p style="display:none;margin:8px 0 0;color:#94a3b8;font-size:12px;line-height:1.45">В вечернем BO3 против опытного стака Team Aquatic (10 lvl FACEIT) команда уступила на de_ancient (2:13) и de_dust2 (4:13). Отмечаем уверенную игру fps на Dust 2 (15-13, Rating 1.20, 33% влияния) и 86% HS на Ancient. Состав берёт паузу на разбор ошибок.</p>
+
       <p style="display:none;margin:8px 0 0;color:#94a3b8;font-size:12px;line-height:1.45">После технической победы над Team touo (2:0 W/O) капитан bul1ka договорился о серии против крепкого состава Team Aquatic. Старт матча сегодня в 18:00 МСК.</p>
     </div>
     <div onclick="var p=this.querySelector('p');p.style.display=p.style.display==='none'?'block':'none'" style="background:#111625;border:1px solid #232b42;border-left:3px solid #34d399;border-radius:10px;padding:11px 14px;cursor:pointer">
@@ -215,21 +217,20 @@ body.light .s-title,body.light .s-nick{color:#111827}
 
 
 
-<div id="p2" class="page">
-       <h2>СЛЕДУЮЩИЙ МАТЧ</h2>
-   <div class="tourney">
-    <div><div style="color:#fbbf24;font-size:11px;font-weight:800">ОФИЦИАЛЬНЫЙ МАТЧ • BO3</div><strong style="font-size:18px">Team Eclipse vs Team Aquatic</strong><br><span style="color:#9ca3af;font-size:14px">Сегодня, 27 декабря в 18:20 МСК • Замена Team touo</span></div>
-    <div class="ttime">СЕГОДНЯ • 18:20</div>
+  <div id="p2" class="page">
+    <h2>СЛЕДУЮЩИЙ МАТЧ</h2>
+    <div class="tourney">
+      <div><div style="color:#38bdf8;font-size:11px;font-weight:800">ОФИЦИАЛЬНЫЙ МАТЧ • BO3</div><strong style="font-size:18px">Team Eclipse vs Соперник уточняется</strong><br><span style="color:#9ca3af;font-size:14px">Сегодня, 27 декабря • Ожидаем соперника от капитана</span></div>
+      <div class="ttime">СКОРО</div>
+    </div>
+
+    <h2>ИСТОРИЯ МАТЧЕЙ</h2>
+    <div class="match" style="cursor:pointer;border-color:rgba(248,113,113,.35)" onclick="openMatch(3)"><div><strong>Team Eclipse vs Team Aquatic (BO3)</strong><br><span style="color:#9ca3af;font-size:14px">Воскресенье, 27 декабря • de_ancient (2:13) • de_dust2 (4:13) • Нажми для протокола</span></div><span style="color:#f87171;font-weight:800">0 : 2</span></div>
+    <div class="match" style="cursor:pointer" onclick="openMatch(2)"><div><strong>Team Eclipse vs Team touo (BO3)</strong><br><span style="color:#9ca3af;font-size:14px">Воскресенье, 27 декабря • Техническое поражение соперника • Нажми для протокола</span></div><span>2 : 0 (W/O)</span></div>
+    <div class="match" style="cursor:pointer" onclick="openMatch(1)"><div><strong>Team Eclipse vs team_QweenS - Реванш (BO3)</strong><br><span style="color:#9ca3af;font-size:14px">Суббота, 26 декабря • Отказ соперника • Нажми для протокола</span></div><span>2 : 0 (W/O)</span></div>
+    <div class="match" style="cursor:pointer" onclick="openMatch(0)"><div><strong>Team Eclipse vs team_QweenS (BO3)</strong><br><span style="color:#9ca3af;font-size:14px">Пятница, 25 декабря • de_nuke (13:6) • de_anubis (13:8) • Нажми для протокола</span></div><span>2 : 0</span></div>
   </div>
 
-
-
-  <h2>ИСТОРИЯ МАТЧЕЙ</h2>
-  <div class="match" style="cursor:pointer" onclick="openMatch(2)"><div><strong>Team Eclipse vs Team touo (BO3)</strong><br><span style="color:#9ca3af;font-size:14px">Воскресенье, 27 декабря • Техническое поражение соперника • Нажми для протокола</span></div><div class="mscore" style="color:#34d399">2 : 0 (W/O)</div></div>
-  <div class="match" style="cursor:pointer" onclick="openMatch(1)"><div><strong>Team Eclipse vs team_QweenS - Реванш (BO3)</strong><br><span style="color:#9ca3af;font-size:14px">Суббота, 26 декабря • Отказ соперника • Нажми для протокола</span></div><div class="mscore" style="color:#34d399">2 : 0 (W/O)</div></div>
-  <div class="match" style="cursor:pointer" onclick="openMatch(0)"><div><strong>Team Eclipse vs team_QweenS (BO3)</strong><br><span style="color:#9ca3af;font-size:14px">Пятница, 25 декабря • de_nuke (13:6) • de_anubis (13:8) • Нажми для протокола</span></div><div class="mscore" style="color:#34d399">2 : 0</div></div>
-
-</div>
 <div id="p3" class="page">
   <h2 style="font-size:18px;letter-spacing:1px;margin-bottom:14px">ECL AIM TRAINER • РАЗМИНКА ПЕРЕД МАТЧЕМ</h2>
   <div style="background:#111524;border:1px solid #2a324d;border-radius:16px;padding:18px">
