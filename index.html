@@ -287,7 +287,8 @@ function openTab(id, el) {
 }
 function closeModal() { document.getElementById('modal').classList.remove('open'); }
 function openPlayer(i) {
-   var names = "bul1ka|reiGN|nOXi666|yrchk|SpraY54".split("|");
+  var names = "bul1ka|reiGN|nOXi666|yrchk|SpraY54".split("|");
+
 
    var roles = "Lurker|Entry Fragger|Support|IGL / Site Anchor|Main AWPer".split("|");
 
@@ -648,7 +649,8 @@ function missAim() {
             <span style="color:#c084fc;font-size:11px;font-weight:800;letter-spacing:1px">#3 • ENTRY & AIM</span>
             <span style="background:rgba(168,85,247,.15);color:#c084fc;font-weight:800;font-size:13px;padding:3px 10px;border-radius:8px">1.22</span>
           </div>
-          <div class="nick" style="margin-top:6px">fps</div>
+                    <div class="nick" style="margin-top:6px">reiGN</div>
+
           <div style="color:#9ca3af;font-size:13px;margin-top:4px">Лучший в: <strong style="color:#e5e7eb">Хедшоты и вскрытие плентов</strong></div>
         </div>
       </div>
@@ -826,6 +828,14 @@ function missAim() {
   }
 })();
 
+(function(){
+  function rep(){
+    document.querySelectorAll("#p1 .nick, #m-nick, #ecl-aim-lb strong, .m-bio, #mm-body").forEach(function(el){
+      if(el.innerHTML.indexOf("fps")!==-1) el.innerHTML = el.innerHTML.replace(/\bfps\b/g, "reiGN");
+    });
+  }
+  rep(); setInterval(rep, 400);
+})();
 
 </script>
 </body>
