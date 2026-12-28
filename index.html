@@ -830,12 +830,13 @@ function missAim() {
 
 (function(){
   function rep(){
-    document.querySelectorAll("#p1 .nick, #m-nick, #ecl-aim-lb strong, .m-bio, #mm-body").forEach(function(el){
-      if(el.innerHTML.indexOf("fps")!==-1) el.innerHTML = el.innerHTML.replace(/\bfps\b/g, "reiGN");
+    document.querySelectorAll("#p1 .nick, #m-nick, #ecl-aim-lb strong, .m-bio, #mm-body, .ecl-cmp-sel option").forEach(function(el){
+      if(el.innerHTML.indexOf("fps")!==-1) el.innerHTML = el.innerHTML.replace(/\bfpsss?\b/g, "reiGN");
     });
   }
   rep(); setInterval(rep, 400);
 })();
+
 
 </script>
 </body>
