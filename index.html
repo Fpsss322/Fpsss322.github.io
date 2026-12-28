@@ -484,12 +484,28 @@ function missAim() {
   if(g) g.innerHTML = p.map(function(x, i){
     return '<div class="card" onclick="openPlayer('+i+')"><div class="tag">ECL-CS • РОССИЯ</div><div class="nick">'+x[0]+'</div><div class="role">'+x[1]+'</div><div class="stat">'+x[2]+'</div><div class="hint">Открыть диаграмму →</div></div>';
   }).join("");
-  var old = openPlayer;
+    var old = openPlayer;
   openPlayer = function(i){
     old(i);
-    document.getElementById("m-role").textContent += " • Россия";
+    var r = document.getElementById("m-role");
+    r.textContent += " • Россия";
+    var top = r.parentNode;
+    top.style.display = "flex";
+    top.style.alignItems = "center";
+    top.style.gap = "14px";
+    if(!document.getElementById("m-ava")){
+      var d = document.createElement("div");
+      d.id = "m-ava";
+      d.style.cssText = "width:64px;height:64px;border-radius:12px;background:#1a2236;border:1px solid #2b3652;overflow:hidden;flex-shrink:0;display:flex;align-items:flex-end;justify-content:center";
+      d.innerHTML = '<svg viewBox="0 0 100 100" width="58" height="58" fill="#4b5563"><circle cx="50" cy="34" r="17"/><path d="M18 98 C18 66, 82 66, 82 98 Z"/></svg>';
+      var box = document.createElement("div");
+      while(top.firstChild) box.appendChild(top.firstChild);
+      top.appendChild(d);
+      top.appendChild(box);
+    }
   };
 })();
+
 
 </script>
 </body>
