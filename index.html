@@ -614,6 +614,46 @@ function missAim() {
     });
   }
 })();
+(function(){
+  var target = Array.from(document.querySelectorAll("#p1 h2")).find(function(h){
+    return h.textContent.indexOf("ОСНОВНОЙ СОСТАВ") !== -1;
+  });
+  if (target && !document.getElementById("ecl-top3")) {
+    var box = document.createElement("div");
+    box.id = "ecl-top3";
+    box.style.marginBottom = "28px";
+    box.innerHTML = `
+      <h2 style="margin-bottom:14px">ТРОЙКА ЛУЧШИХ РОСТЕРА</h2>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px">
+        <div class="card" style="cursor:default;border-left:4px solid #f59e0b!important">
+          <div style="display:flex;justify-content:space-between;align-items:center">
+            <span style="color:#f59e0b;font-size:11px;font-weight:800;letter-spacing:1px">#1 • TOP RATING</span>
+            <span style="background:rgba(245,158,11,.15);color:#fbbf24;font-weight:800;font-size:13px;padding:3px 10px;border-radius:8px">1.28</span>
+          </div>
+          <div class="nick" style="margin-top:6px">SpraY54</div>
+          <div style="color:#9ca3af;font-size:13px;margin-top:4px">Лучший в: <strong style="color:#e5e7eb">Клатчах и стабильности</strong></div>
+        </div>
+        <div class="card" style="cursor:default;border-left:4px solid #38bdf8!important">
+          <div style="display:flex;justify-content:space-between;align-items:center">
+            <span style="color:#38bdf8;font-size:11px;font-weight:800;letter-spacing:1px">#2 • UTILITY & SUPPORT</span>
+            <span style="background:rgba(56,189,248,.15);color:#38bdf8;font-weight:800;font-size:13px;padding:3px 10px;border-radius:8px">1.27</span>
+          </div>
+          <div class="nick" style="margin-top:6px">nOXi666</div>
+          <div style="color:#9ca3af;font-size:13px;margin-top:4px">Лучший в: <strong style="color:#e5e7eb">Гранаты и размены</strong></div>
+        </div>
+        <div class="card" style="cursor:default;border-left:4px solid #a855f7!important">
+          <div style="display:flex;justify-content:space-between;align-items:center">
+            <span style="color:#c084fc;font-size:11px;font-weight:800;letter-spacing:1px">#3 • ENTRY & AIM</span>
+            <span style="background:rgba(168,85,247,.15);color:#c084fc;font-weight:800;font-size:13px;padding:3px 10px;border-radius:8px">1.22</span>
+          </div>
+          <div class="nick" style="margin-top:6px">fps</div>
+          <div style="color:#9ca3af;font-size:13px;margin-top:4px">Лучший в: <strong style="color:#e5e7eb">Хедшоты и вскрытие плентов</strong></div>
+        </div>
+      </div>
+    `;
+    target.parentNode.insertBefore(box, target);
+  }
+})();
 
 </script>
 </body>
