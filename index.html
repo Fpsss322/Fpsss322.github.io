@@ -507,6 +507,11 @@ function missAim() {
   };
 })();
 
+(function(){
+  var s = document.createElement("style");
+  s.textContent = "@media(max-width:640px){body{padding:10px!important}.grid{grid-template-columns:1fr!important;gap:10px!important}.tabs,nav{flex-wrap:wrap!important;gap:6px!important}.modal-box,#modal>div{width:94%!important;padding:14px!important;max-height:90vh;overflow-y:auto}h1{font-size:22px!important}h2{font-size:16px!important}}";
+  document.head.appendChild(s);
+})();
 
 
 </script>
