@@ -177,12 +177,7 @@ body.light .s-title,body.light .s-nick{color:#111827}
 
 <h2>ОСНОВНОЙ СОСТАВ (НАЖМИ НА ИГРОКА)</h2>
   <div class="grid">
-           <div class="card" onclick="openPlayer(0)"><div class="tag">ECL-CS</div><div class="nick">bul1ka</div><div class="role">IGL / 2nd AWPer</div><div class="stat">0.94 Rating</div><div class="hint">Открыть диаграмму →</div></div>
-    <div class="card" onclick="openPlayer(1)"><div class="tag">ECL-CS</div><div class="nick">fps</div><div class="role">Entry Fragger</div><div class="stat">1.22 Rating • 64% HS</div><div class="hint">Открыть диаграмму →</div></div>
-    <div class="card" onclick="openPlayer(2)"><div class="tag">ECL-CS</div><div class="nick">nOXi666</div><div class="role">Support</div><div class="stat">1.27 Rating</div><div class="hint">Открыть диаграмму →</div></div>
-    <div class="card" onclick="openPlayer(3)"><div class="tag">ECL-CS</div><div class="nick">yrchk</div><div class="role">Site Anchor</div><div class="stat">0.98 Rating • 0.55 K/D</div><div class="hint">Открыть диаграмму →</div></div>
-    <div class="card" onclick="openPlayer(4)"><div class="tag">ECL-CS</div><div class="nick">SpraY54</div><div class="role">Main AWPer</div><div class="stat">1.28 Rating</div><div class="hint">Открыть диаграмму →</div></div>
-
+           
   </div>  <h2>АКАДЕМИЧЕСКИЙ СОСТАВ (ECL ACADEMY)</h2>
   <div class="grid">
     <div class="card" style="cursor:default"><div class="tag" style="color:#38bdf8">ECL-ACD</div><div class="nick">Cheshuyka</div><div class="role">Academy Roster</div><div class="stat" style="color:#9ca3af">Ожидается дебют</div></div>
@@ -477,6 +472,24 @@ function missAim() {
   document.getElementById('aim-acc').textContent = Math.round((aimHits / aimShots) * 100) + '%';
 }
 (function(){var c=document.getElementById('snow-canvas');if(!c)return;var x=c.getContext('2d'),w,h,f=[];function rs(){w=c.width=innerWidth;h=c.height=innerHeight}rs();addEventListener('resize',rs);for(var i=0;i<75;i++)f.push({x:Math.random()*w,y:Math.random()*h,r:Math.random()*2.5+1,s:Math.random()*0.9+0.3,d:Math.random()*2});(function lp(){x.clearRect(0,0,w,h);x.fillStyle='rgba(255,255,255,0.65)';x.beginPath();for(var i=0;i<f.length;i++){var p=f[i];x.moveTo(p.x,p.y);x.arc(p.x,p.y,p.r,0,Math.PI*2);p.y+=p.s;p.x+=Math.sin(p.y*0.01)*0.4;if(p.y>h){p.y=-5;p.x=Math.random()*w}}x.fill();requestAnimationFrame(lp)})();})();
+(function(){
+  var g = document.querySelector("#p1 .grid");
+  var p = [
+    ["bul1ka", "IGL / 2nd AWPer", "0.94 Rating"],
+    ["fps", "Entry Fragger", "1.22 Rating • 64% HS"],
+    ["nOXi666", "Support", "1.27 Rating"],
+    ["yrchk", "Site Anchor", "0.98 Rating • 0.55 K/D"],
+    ["SpraY54", "Main AWPer", "1.28 Rating"]
+  ];
+  if(g) g.innerHTML = p.map(function(x, i){
+    return '<div class="card" onclick="openPlayer('+i+')"><div class="tag">ECL-CS • РОССИЯ</div><div class="nick">'+x[0]+'</div><div class="role">'+x[1]+'</div><div class="stat">'+x[2]+'</div><div class="hint">Открыть диаграмму →</div></div>';
+  }).join("");
+  var old = openPlayer;
+  openPlayer = function(i){
+    old(i);
+    document.getElementById("m-role").textContent += " • Россия";
+  };
+})();
 
 </script>
 </body>
