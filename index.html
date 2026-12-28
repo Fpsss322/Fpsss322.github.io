@@ -554,6 +554,66 @@ function missAim() {
   `;
   document.head.appendChild(fx);
 })();
+(function(){
+  var st = document.createElement("style");
+  st.textContent = `
+    @keyframes eclGlow {
+      0%, 100% { box-shadow: 0 0 22px rgba(56, 189, 248, 0.14), inset 0 0 18px rgba(139, 92, 246, 0.08); border-color: rgba(56, 189, 248, 0.32); }
+      50% { box-shadow: 0 0 36px rgba(139, 92, 246, 0.26), inset 0 0 24px rgba(56, 189, 248, 0.14); border-color: rgba(139, 92, 246, 0.55); }
+    }
+    .hero, #p1 > div:first-child {
+      animation: eclGlow 4.5s ease-in-out infinite !important;
+      transition: all 0.3s ease !important;
+    }
+    .ecl-footer {
+      max-width: 1320px;
+      margin: 48px auto 24px auto;
+      padding: 22px 28px;
+      background: rgba(17, 22, 37, 0.78);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(56, 189, 248, 0.18);
+      border-radius: 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+      color: #9ca3af;
+      font-size: 13px;
+    }
+    .ecl-footer-links { display: flex; gap: 18px; flex-wrap: wrap; }
+    .ecl-footer-links span { cursor: pointer; color: #cbd5e1; font-weight: 600; transition: color 0.2s; }
+    .ecl-footer-links span:hover { color: #38bdf8; }
+  `;
+  document.head.appendChild(st);
+
+  if (!document.querySelector(".ecl-footer")) {
+    var ft = document.createElement("footer");
+    ft.className = "ecl-footer";
+    ft.innerHTML = `
+      <div>
+        <strong style="color:#fff;letter-spacing:0.5px">E • TEAM ECLIPSE</strong>
+        <span style="margin-left:10px;color:#38bdf8;font-weight:700;font-size:11px">ECL-CS • CS2 DIVISION</span>
+        <div style="margin-top:4px;font-size:12px;color:#6b7280">© 2026 Team Eclipse Esports. Все права защищены.</div>
+      </div>
+      <div class="ecl-footer-links">
+        <span data-tab="Главная">Главная и Состав</span>
+        <span data-tab="Турнир">Турнир и Матчи</span>
+        <span data-tab="Aim">Aim Trainer</span>
+      </div>
+    `;
+    document.body.appendChild(ft);
+    ft.querySelectorAll("[data-tab]").forEach(function(el){
+      el.onclick = function(){
+        var key = el.getAttribute("data-tab");
+        document.querySelectorAll("header button, nav button, .tabs button").forEach(function(b){
+          if (b.textContent.indexOf(key) !== -1) b.click();
+        });
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      };
+    });
+  }
+})();
 
 </script>
 </body>
