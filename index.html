@@ -287,7 +287,8 @@ function openTab(id, el) {
 }
 function closeModal() { document.getElementById('modal').classList.remove('open'); }
 function openPlayer(i) {
-   var names = "bul1ka|fps|nOXi666|yrchk|SpraY54".split("|");
+   var names = "bul1ka|reiGN|nOXi666|yrchk|SpraY54".split("|");
+
    var roles = "Lurker|Entry Fragger|Support|IGL / Site Anchor|Main AWPer".split("|");
 
     var stats = "0.94 Rating (BO3)|1.22 Rating • 64% HS|1.27 Rating|0.98 Rating (10 lvl adj.)|1.28 Rating • 1.24 K/D".split("|");
@@ -456,7 +457,8 @@ function startAim() {
     if (aimLeft <= 0) {
       clearInterval(aimT); aimOn = false;
       document.getElementById('aim-target').style.display = 'none';
-      var rank = aimHits >= 42 ? 'Уровень fps / SpraY54 — готов разносить Team touo!' : aimHits >= 28 ? 'Крепкий основной состав ECL-CS!' : 'Разминка не помешает — попробуй ещё раз!';
+          var rank = aimHits >= 42 ? 'Уровень reiGN / SpraY54 — готов разносить соперников!' : aimHits >= 28 ? 'Крепкий основной состав ECL-CS!' : 'Разминка не помешает — попробуй ещё раз!';
+
       var m = document.getElementById('aim-msg');
       m.innerHTML = '<div><b style="color:#fff;font-size:18px">Раунд окончен: ' + aimHits + ' фрагов (' + document.getElementById('aim-acc').textContent + ')</b><br><span style="color:#38bdf8">' + rank + '</span></div>';
       m.style.display = 'flex';
