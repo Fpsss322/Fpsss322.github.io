@@ -264,7 +264,7 @@ body.light .s-title,body.light .s-nick{color:#111827}
 </div>
 </div><div class="modal-bg" id="match-modal" onclick="if(event.target===this)closeMatch()">
   <div class="modal" style="max-width:560px">
-    <button class="close-btn" onclick="closeMatch()">✕</button>
+    <button class="close-btn" onclick="closeMatch()" style="position:relative; z-index:9999;">✕</button>
     <div class="tag">MATCH PROTOCOL • BO3</div>
     <div class="m-nick" id="mm-title" style="font-size:22px"></div>
     <div class="m-role" id="mm-sub"></div>
@@ -362,7 +362,7 @@ function openPlayer(i) {
   document.getElementById('modal').classList.add('open');
 }
 
-  function closeMatch() { document.getElementById('match-modal').classList.remove('open'); }
+  function closeMatch() { var m = document.getElementById('match-modal'); m.classList.remove('open'); m.style.display = 'none'; }
 
 function showMap(m) {
   var nuke = [
