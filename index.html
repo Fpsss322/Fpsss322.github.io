@@ -400,7 +400,8 @@ function openMatch(idx) {
     document.getElementById('mm-sub').textContent = 'Вторник, 29 декабря • Техническая победа';
     document.getElementById('mm-tabs').innerHTML = '';
     document.getElementById('mm-body').innerHTML = '<div class="m-bio">Пятёрка <b>Team Eclipse</b> собралась вовремя и зашла на сервер, но у соперника <b>Impulse Esports</b> возникли проблемы с составом. По правилам HLTV матчу присвоен статус технической победы <b>1:0 (FF)</b> без изменения общего винрейта и личной статистики игроков.</div>';
-    document.getElementById('match-modal').classList.add('open');
+    document.getElementById('match-modal').style.display = '';
+document.getElementById('match-modal').classList.add('open');
     return;
   }
 
@@ -428,7 +429,8 @@ function openMatch(idx) {
     document.getElementById('mm-tabs').innerHTML = '<button id="mt1" class="tab active" onclick="showMap(1)">de_nuke (13:6)</button><button id="mt2" class="tab" onclick="showMap(2)">de_anubis (13:8)</button>';
     showMap(1);
   }
-  document.getElementById('match-modal').classList.add('open');
+document.getElementById('match-modal').style.display = '';
+document.getElementById('match-modal').classList.add('open');
 }
 
 
