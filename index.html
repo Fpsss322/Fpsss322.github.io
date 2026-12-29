@@ -210,12 +210,14 @@ body.light .s-title,body.light .s-nick{color:#111827}
   <div id="p2" class="page">
     <h2>СЛЕДУЮЩИЙ МАТЧ</h2>
     <div class="tourney">
-    <div><div style="color:#38bdf8;font-size:11px;font-weight:800">ТРЕНИРОВОЧНЫЙ МАТЧ (ПРАК) • BO3</div><strong style="font-size:18px">Team Eclipse vs Impulse Esports</strong><br><span style="color:#9ca3af;font-size:14px">Завтра, 29 декабря • 18:00 МСК</span></div>
+          <div><div style="color:#38bdf8;font-size:11px;font-weight:800">БЛИЖАЙШИЕ ИГРЫ • ECL-CS</div><strong style="font-size:18px">Матчи Team Eclipse</strong><br><span style="color:#9ca3af;font-size:14px">Следующий матч скоро • Ожидаем анонс соперника</span></div>
 
       <div class="ttime">СКОРО</div>
     </div>
 
     <h2>ИСТОРИЯ МАТЧЕЙ</h2>
+        <div class="match" style="cursor:pointer" onclick="openMatch(4)"><div><strong>Team Eclipse vs Impulse Esports (BO3)</strong><br><span style="color:#9ca3af;font-size:14px">Вторник, 29 декабря • Техническое поражение соперника</span></div><div style="text-align:right"><span class="res win">1 : 0 W</span><br><span style="font-size:11px;color:#38bdf8">Подробнее →</span></div></div>
+
     <div class="match" style="cursor:pointer;border-color:rgba(248,113,113,.35)" onclick="openMatch(3)"><div><strong>Team Eclipse vs Team Aquatic (BO3)</strong><br><span style="color:#9ca3af;font-size:14px">Воскресенье, 27 декабря • de_ancient (2:13) • de_dust2 (4:13) • Нажми для протокола</span></div><span style="color:#f87171;font-weight:800">0 : 2</span></div>
     <div class="match" style="cursor:pointer" onclick="openMatch(2)"><div><strong>Team Eclipse vs Team touo (BO3)</strong><br><span style="color:#9ca3af;font-size:14px">Воскресенье, 27 декабря • Техническое поражение соперника • Нажми для протокола</span></div><span>2 : 0 (W/O)</span></div>
     <div class="match" style="cursor:pointer" onclick="openMatch(1)"><div><strong>Team Eclipse vs team_QweenS - Реванш (BO3)</strong><br><span style="color:#9ca3af;font-size:14px">Суббота, 26 декабря • Отказ соперника • Нажми для протокола</span></div><span>2 : 0 (W/O)</span></div>
@@ -393,6 +395,16 @@ function showMap(m) {
   document.getElementById('mm-body').innerHTML = html;
 }
 function openMatch(idx) {
+    if (idx === 4) {
+    document.getElementById('mm-title').textContent = 'Team Eclipse 1 : 0 Impulse Esports (FF)';
+    document.getElementById('mm-sub').textContent = 'Вторник, 29 декабря • Техническая победа';
+    document.getElementById('mm-tabs').innerHTML = '';
+    document.getElementById('mm-body').innerHTML = '<div class="m-bio">Пятёрка <b>Team Eclipse</b> собралась вовремя и зашла на сервер, но у соперника <b>Impulse Esports</b> возникли проблемы с составом. По правилам HLTV матчу присвоен статус технической победы <b>1:0 (FF)</b> без изменения общего винрейта и личной статистики игроков.</div>';
+    document.getElementById('match-modal').style.display = 'flex';
+    return;
+  }
+
+
   if (idx === 2) {
     document.getElementById('mm-title').textContent = 'Team Eclipse 2 : 0 Team touo (FF)';
     document.getElementById('mm-sub').textContent = 'Воскресенье, 27 декабря • Техническая победа';
